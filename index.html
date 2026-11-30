@@ -995,6 +995,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       </div>
     </div>
 
+    <div class="demo-head" id="wujiPolicy">
+      <div>
+        <p class="doer robot">Autonomous · no operator</p>
+        <h3>The same glove on a different hand: Wuji Hand 2</h3>
+        <p>The glove also teleoperates Wuji Hand 2, a commercial hand with 20 joints and its own finger proportions. Glove angles are retargeted to it, and the force sent back to the glove comes from how far Wuji's fingers are held back from where they were sent. 70 potato-chip demonstrations were recorded this way, and a π0.5 policy was trained on them with the same recipe as on our hand, including Wuji's recent joint angles and motor currents as input. It then ran on its own 20 times.</p>
+      </div>
+    </div>
+    <div class="kpis one">
+      <div class="kpi wide">
+        <div>
+          <p class="what">Success on Wuji Hand 2</p>
+          <p class="num">55<small>%</small></p>
+        </div>
+        <div class="cmp" style="--nw:8.6em" role="img" aria-label="Policy success on chips: 11 of 20 runs on Wuji Hand 2, 15 of 20 on our hand, both trained on feedback-on demonstrations">
+          <div class="on"><span class="n">Wuji Hand 2</span><span class="track"><i style="--v:55%"></i></span><b>11 of 20</b></div>
+          <div class="on ref"><span class="n">Our hand</span><span class="track"><i style="--v:75%"></i></span><b>15 of 20</b></div>
+        </div>
+        <p class="say">Runs with both chips in the bowl. Both policies learned from feedback-on demonstrations recorded with the same glove. A run on Wuji is among the videos below.</p>
+      </div>
+    </div>
+
     <div class="demo-head" id="rollouts">
       <div>
         <p class="doer robot">Autonomous · no operator</p>
@@ -1046,11 +1067,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div>
         <p class="doer robot">Autonomous · no operator</p>
         <h3>Uncut runs on the real robot</h3>
-        <p>One run of the potato-chip policy; two of the feedback-on blueberry policy, one where every pinch lands and one where it misses and recovers; and one of the feedback-off blueberry policy, in which a berry gets squashed. The hand current runs under each video.</p>
+        <p>One run of the potato-chip policy on our hand and one on Wuji Hand 2; two of the feedback-on blueberry policy, one where every pinch lands and one where it misses and recovers; and one of the feedback-off blueberry policy, in which a berry gets squashed. The hand current runs under each video.</p>
       </div>
     </div>
     <div class="tabs run-tabs" role="tablist" aria-label="Policy runs">
       <button class="tab" role="tab" data-run="chips" aria-selected="true">Potato chips</button>
+      <button class="tab" role="tab" data-run="wuji" aria-selected="false">Wuji Hand 2: potato chips</button>
       <button class="tab" role="tab" data-run="clean" aria-selected="false">Blueberries: a clean run</button>
       <button class="tab" role="tab" data-run="retry" aria-selected="false">Blueberries: a run with retries</button>
       <button class="tab" role="tab" data-run="squash" aria-selected="false">Feedback off: a squashed berry</button>
@@ -1078,7 +1100,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <h3 id="runH">Two potato chips, thumb and ring finger</h3>
         <p id="runP">π0.5 trained on the 70 feedback-on potato-chip demonstrations, with three cameras and the hand's recent joint angles and motor currents as inputs. It carries the first chip to the bowl, closes once on the second without lifting it, opens, and takes it on the next try.</p>
         <dl class="facts" id="runFacts"></dl>
-        <p class="small">All four runs are uncut and autonomous. Under each video: the summed motor current of the hand's thumb and the finger it pinches with.</p>
+        <p class="small">All five runs are uncut and autonomous. Under each video: the summed motor current of the hand's thumb and the finger it pinches with.</p>
       </figcaption>
     </figure>
     <div class="slots" hidden>
@@ -1581,6 +1603,9 @@ fetch("assets/demos.json").then((r) => { if (!r.ok) throw new Error(r.status); r
       p: "The policy trained on the 70 feedback-off demonstrations, on a run it did not finish. It puts one berry in the bowl. In the closure that starts at 83 s, a second berry is squashed. The line below the video is the hand current for the whole run." },
     retry: { json: "assets/clips/run_a70_retry.json", h: "Missing, then trying again",
       p: "The same policy on another run. At the second berry it closes on nothing twice, opens and re-aims, and gets it on the third try. For the last berry it twice carries an empty hand to the bowl, comes back, and keeps looking until it has it. Nothing here is scripted: every move comes from what the cameras and the hand report." },
+    wuji: { json: "assets/clips/run_chip_wuji.json", h: "Wuji Hand 2: two potato chips",
+      aria: "Head camera view of the robot arm and Wuji Hand 2 picking two potato chips into a bowl on their own, wrist camera inset, four times real speed",
+      p: "π0.5 trained on 70 feedback-on potato-chip demonstrations recorded with the glove on Wuji Hand 2, with three cameras and Wuji's recent joint angles and motor currents as inputs. Each chip goes in on the first pinch. Wuji's joints draw current even with the hand open, about 650 mA for the eight joints summed here, so its curve is on a different scale from our hand's." },
     chips: { json: "assets/clips/run_chip_a70.json", h: "Two potato chips, thumb and ring finger",
       aria: "Head camera view of the robot arm and hand picking two potato chips into a bowl on their own, wrist camera inset, four times real speed",
       p: "π0.5 trained on the 70 feedback-on potato-chip demonstrations, with three cameras and the hand's recent joint angles and motor currents as inputs. It carries the first chip to the bowl, closes once on the second without lifting it, opens, and takes it on the next try." },
@@ -1601,11 +1626,12 @@ fetch("assets/demos.json").then((r) => { if (!r.ok) throw new Error(r.status); r
     $("#runP").textContent = RUNS[cur].p;
     const o = RUNS[cur];
     $("#runFacts").innerHTML =
+      (j.hand === "wuji" ? `<div><dt>Hand</dt><dd>Wuji Hand 2</dd></div>` : "") +
       `<div><dt>Run</dt><dd>${Math.round(j.dur)} s, shown at ${j.speed}×</dd></div>` +
       `<div><dt>In the bowl</dt><dd>${o.inBowl || j.in_bowl + " of " + (j.items || 3)}</dd></div>` +
       `<div><dt>Closures</dt><dd>${j.closures.length}${parts.length ? ": " + j.n_carry + " carried, " + parts.join(", ") : ", all carried"}</dd></div>` +
       (o.peak ? `<div><dt>Peak hand current</dt><dd>${Math.round(j.peak.sum_mA)} mA at ${Math.round(j.peak.sum_t)} s</dd></div>`
-              : `<div><dt>Hand grip current</dt><dd>${Math.round(j.grip)} mA</dd></div>`);
+              : `<div><dt>${j.hand === "wuji" ? "Grip current (Wuji)" : "Hand grip current"}</dt><dd>${Math.round(j.grip)} mA</dd></div>`);
     $("#runSpeed").textContent = `${j.speed}× speed`;
   }
   function draw() {
