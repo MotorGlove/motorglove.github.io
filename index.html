@@ -275,6 +275,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .doer{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding:4px 9px;border-radius:6px;margin:0 0 10px!important;max-width:none!important}
 .doer.human{background:color-mix(in srgb,var(--glove) 16%,transparent)}
 .doer.robot{background:color-mix(in srgb,var(--loop) 14%,transparent)}
+.doer.sim{background:color-mix(in srgb,#7c5cff 15%,transparent)}
+.kpi.clip{padding:0;overflow:hidden}
+.kpi.clip video{display:block;width:100%;aspect-ratio:672/600;object-fit:cover;background:#111}
+.kpi.clip .say{margin:0;padding:12px clamp(16px,2vw,22px) 14px}
+.clip-one{max-width:560px;margin-bottom:clamp(24px,3.4vw,40px)}
 .demo-head.task-first{margin-top:0}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:stretch}
 .demo > *{min-width:0}
@@ -413,8 +418,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="hero-top">
       <h1><span>Motor</span><span class="l2">Glove</span></h1>
       <div>
-        <p class="eyebrow">Paper</p>
-        <p class="ptitle">Handle with Care: Force Feedback During Teleoperation Teaches Robot Hands a Gentle Touch</p>
         <p class="lede"><b>A 13-joint force-feedback glove and a robot hand with the same joints.</b> Move your fingers and the hand copies them, joint for joint. When its fingertips touch something, the glove's motors push back on yours.</p>
         <div class="links" aria-label="Resources">
           <span class="chip">Paper <small>soon</small></span>
@@ -960,6 +963,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <p class="clipnote" id="demoNote" aria-live="polite"></p>
       </div>
     </div>
+    <div class="demo-head" id="bulbDemo">
+      <div>
+        <p class="doer human">Teleoperated · a person wears the glove</p>
+        <h3>Task 3: a light bulb, thumb and index finger</h3>
+        <p>The bulb sits loosely in its socket. The operator pinches its neck, rolls it between thumb and index finger, lets go and pinches again, about twenty times, until a patch of black tape on the bulb comes round to the camera. Then the hand pulls the chain switch and the lamp lights. While the fingers hold the bulb the glove holds the distance between them, so rolling does not loosen the grip.</p>
+      </div>
+    </div>
+    <div class="kpi clip clip-one">
+      <video src="assets/clips/bulb_teleop.mp4" muted playsinline loop controls preload="metadata" aria-label="Head camera view of the teleoperated robot hand twisting a light bulb into its socket and pulling the chain switch; the lamp lights"></video>
+      <p class="say">One demonstration, head camera, 4× speed.</p>
+    </div>
   </div>
 </section>
 
@@ -1073,6 +1087,48 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <figcaption class="proc">Top: mean hand current around the pinches that held a berry, aligned at the moment the middle finger closes; bands are 95% intervals. Bottom: one dot per demonstration or finished run.</figcaption>
       <details class="avg-table" hidden><summary>Show the runs</summary><div class="tablebox" id="polTable"></div></details>
     </figure>
+    <div class="demo-head" id="bulbPolicy">
+      <div>
+        <p class="doer robot">Autonomous · no operator</p>
+        <h3>Light bulb: twist it in, then pull the switch</h3>
+        <p>A π0.5 policy trained on the light-bulb demonstrations, with the hand's recent joint angles and motor currents as input. It ran the arm and the hand on its own 20 times.</p>
+      </div>
+    </div>
+    <div class="kpis two">
+      <div class="kpi">
+        <p class="what">Lamp lit</p>
+        <p class="num">80<small>%</small></p>
+        <div class="cmp" style="--nw:8.6em" role="img" aria-label="Light bulb policy: the bulb was screwed in in 19 of 20 runs and the lamp was lit in 16 of 20 runs">
+          <div class="on ref"><span class="n">Bulb screwed in</span><span class="track"><i style="--v:95%"></i></span><b>19 of 20</b></div>
+          <div class="on"><span class="n">Lamp lit</span><span class="track"><i style="--v:80%"></i></span><b>16 of 20</b></div>
+        </div>
+        <p class="say">Runs that twisted the bulb until the tape showed, and runs that then pulled the switch and lit the lamp.</p>
+      </div>
+      <div class="kpi clip">
+        <video src="assets/clips/bulb_policy.mp4" muted playsinline loop controls preload="metadata" aria-label="Head camera view of the robot hand twisting a light bulb on its own and pulling the chain switch; the lamp lights"></video>
+        <p class="say">One run, head camera, 4× speed.</p>
+      </div>
+    </div>
+
+    <div class="demo-head" id="bulbTwin">
+      <div>
+        <p class="doer sim">Simulation · a language-model agent, no training</p>
+        <h3>The same task in a digital twin</h3>
+        <p>A simulated copy of the scene: the arm, the hand, the lamp and its pull switch. A vision-language model drives the hand through atomic actions (move the hand, pinch until the motor current rises, roll the fingertips, release, pull down) and picks every number itself. No demonstration is replayed. The model looks up numbers measured in the demonstrations, such as where the fingers pinched and how far they rolled per twist, and watches the simulated camera for the tape.</p>
+      </div>
+    </div>
+    <div class="kpis two">
+      <div class="kpi">
+        <p class="what">Lamp lit, in simulation</p>
+        <p class="num">20<small>/20</small></p>
+        <p class="say">Twenty runs, each with its own friction, bulb position and starting angle of the tape. The lamp counts as lit when the switch is on and most of the tape faces the camera. A run takes about 18 twists and 15 model calls.</p>
+      </div>
+      <div class="kpi clip">
+        <video src="assets/clips/bulb_twin.mp4" muted playsinline loop controls preload="metadata" aria-label="Simulated robot hand twisting a light bulb and pulling the chain switch; the simulated lamp lights"></video>
+        <p class="say">One run, rendered from the head camera's viewpoint, 2× speed.</p>
+      </div>
+    </div>
+
     <div class="demo-head" id="media">
       <div>
         <p class="doer robot">Autonomous · no operator</p>
