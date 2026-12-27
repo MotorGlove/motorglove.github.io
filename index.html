@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A 13-DoF glove and a direct-drive robot hand built on one skeleton. The glove steers the hand joint for joint. What the hand's fingertips press against is pushed back onto yours.">
-<link rel="canonical" href="https://motorglove.github.io/">
+<link rel="canonical" href="https://figlove-hand.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Motor Glove">
+<meta property="og:title" content="FIGlove">
 <meta property="og:description" content="A 13-DoF glove and a direct-drive robot hand built on one skeleton. The glove steers the hand joint for joint. What the hand's fingertips press against is pushed back onto yours.">
 <meta property="og:url" content="https://motorglove.github.io/">
 <meta property="og:image" content="https://motorglove.github.io/assets/og.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Motor Glove</title>
+<title>FIGlove</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -75,7 +75,7 @@ button,input{font:inherit;color:inherit}
 .hero{background:var(--paper);color:var(--ink);padding-block:clamp(36px,6vw,72px) clamp(40px,6vw,64px)}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
 .hero h1{font-family:var(--display);font-stretch:122%;font-weight:750;font-size:clamp(46px,9.2vw,124px);line-height:.9;letter-spacing:-.035em}
-.hero h1 span{display:block}
+.hero h1 span{display:inline}
 .hero h1 .l2{color:transparent;-webkit-text-stroke:1.5px var(--ink);}
 .ptitle{font-family:var(--display);font-weight:650;font-size:clamp(20px,2.1vw,27px);line-height:1.18;letter-spacing:-.01em;color:var(--ink);max-width:30ch;text-wrap:balance;margin:6px 0 18px}
 .lede{font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);max-width:44ch;text-wrap:pretty}
@@ -83,6 +83,14 @@ button,input{font:inherit;color:inherit}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--mist)}
 .chip small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.authors{margin-top:clamp(28px,4vw,44px)}
+.authors ul{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;font-size:clamp(16px,1.35vw,18px);line-height:1.5;color:var(--ink)}
+.authors li{white-space:nowrap}
+.authors a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.authors a:hover,.authors a:focus-visible{color:var(--glove-ink);text-decoration-color:currentColor}
+.authors sup{font-size:.68em;line-height:0;margin-left:2px;color:var(--muted)}
+.authors p{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0;font-size:15px;color:var(--muted)}
+.authors p sup{margin:0 2px 0 0}
 .affil{--k:1.75;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px clamp(28px,5vw,64px);margin-top:clamp(28px,4vw,44px);padding-block:clamp(20px,2.6vw,30px);border-block:1px solid var(--line)}
 .affil img{display:block;height:calc(var(--h,24px)*var(--k));width:auto;max-width:100%}
 .byline{margin-top:14px;font-size:13.5px;color:var(--muted)}
@@ -169,32 +177,8 @@ td{font-variant-numeric:tabular-nums}
 .flow.g{stroke:var(--glove)} .flow.h{stroke:var(--hand)} .flow.k{stroke:var(--ink-2)} .flow.w{stroke:var(--loop)}
 .cap.g{fill:var(--glove)} .cap.h{fill:var(--hand)} .cap.k{fill:var(--ink-2)} .cap.w{fill:var(--loop)}
 @keyframes flow{to{stroke-dashoffset:-16}}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(28px,4vw,48px)}
-.mode{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.6vw,32px);min-width:0}
-.mode .who{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.mode .who::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.mode h3{font-family:var(--display);font-stretch:108%;font-weight:650;font-size:clamp(22px,2.3vw,28px);line-height:1.12;letter-spacing:-.015em;margin-top:12px}
-.mode h3 em{font-style:normal;color:var(--muted);font-weight:500}
-.mode ol{margin-top:16px;display:grid;gap:12px;counter-reset:n}
-.mode ol li{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:15.5px;color:var(--ink-2)}
-.mode ol li::before{counter-increment:n;content:counter(n);font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
-.mode ol b{color:var(--ink);font-weight:600}
-.plot{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-.plot h4{margin:0 0 4px;font-size:14px;font-weight:600}
-.plot p{font-size:13px;color:var(--muted)}
-.plot svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
 .ax{font-family:var(--mono);font-size:11px;fill:var(--muted)}
 .lab{font-family:var(--text);font-size:12.5px;fill:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(28px,4vw,48px);counter-reset:s}
-.step{border-top:2px solid var(--ink);padding-top:16px;min-width:0}
-.step .n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.step h3{font-family:var(--display);font-stretch:108%;font-weight:650;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin-top:6px}
-.step p{color:var(--ink-2);font-size:15.5px;margin-top:10px}
-.eq{font-family:var(--mono);font-size:13.5px;background:var(--mist);border-radius:10px;padding:10px 12px;margin-top:12px;overflow-x:auto;white-space:nowrap;color:var(--ink)}
-.mist .eq{background:var(--card)}
-.mist .traces{background:var(--card)}
-.kv{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--ink-2)}
-.kv b{font-family:var(--mono);font-weight:500;color:var(--ink)}
 .note{margin-top:clamp(24px,3vw,40px);font-size:14px;color:var(--muted);max-width:76ch}
 
 /* replay */
@@ -208,12 +192,6 @@ td{font-variant-numeric:tabular-nums}
 .proc{margin-top:10px;font-size:13.5px;color:var(--muted);max-width:86ch}
 .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:8px}
 
-/* media slots */
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.slot{aspect-ratio:16/10;max-width:100%;border:1.5px dashed var(--line);border-radius:var(--r);display:grid;place-content:center;gap:6px;text-align:center;padding:18px;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 35%,transparent) 14px 15px)}
-.slot b{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
-.slot span{font-size:15px;color:var(--ink-2);max-width:26ch}
-.slot.wide{grid-column:span 2;aspect-ratio:auto}
 /* one full policy run, sped up, above the placeholders */
 .run{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin:0 0 clamp(28px,4vw,44px)}
 .run > *{min-width:0}
@@ -238,10 +216,6 @@ td{font-variant-numeric:tabular-nums}
 .legend i.k-empty{height:10px;width:14px;background:repeating-linear-gradient(135deg,var(--off) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--off)}
 @media (max-width:900px){ .run{grid-template-columns:minmax(0,1fr)} }
 
-.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.next li{border-top:1px solid var(--line);padding-top:16px}
-.next h3{font-size:18px;font-weight:600}
-.next p{color:var(--ink-2);font-size:15.5px;margin-top:6px}
 footer{background:var(--mist);color:var(--muted);font-size:13.5px;padding-block:28px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
@@ -276,10 +250,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .doer.human{background:color-mix(in srgb,var(--glove) 16%,transparent)}
 .doer.robot{background:color-mix(in srgb,var(--loop) 14%,transparent)}
 .doer.sim{background:color-mix(in srgb,#7c5cff 15%,transparent)}
-.kpi.clip{padding:0;overflow:hidden}
-.kpi.clip video{display:block;width:100%;aspect-ratio:672/600;object-fit:cover;background:#111}
-.kpi.clip .say{margin:0;padding:12px clamp(16px,2vw,22px) 14px}
-.clip-one{max-width:560px;margin-bottom:clamp(24px,3.4vw,40px)}
 .demo-head.task-first{margin-top:0}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:stretch}
 .demo > *{min-width:0}
@@ -350,23 +320,61 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .state dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
 .state dt.g{color:var(--glove-ink)} .state dt.h{color:var(--hand-ink)}
 .state dd{font-size:15px;color:var(--ink-2);margin-top:2px}
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(20px,3vw,44px)}
-.faq > div{border-top:2px solid var(--ink);padding-top:14px;min-width:0}
-.faq h3{font-family:var(--display);font-stretch:108%;font-weight:650;font-size:20px;line-height:1.2;letter-spacing:-.01em}
-.faq p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
-#control .modes{margin-top:0}
-.deep{margin-top:clamp(28px,4vw,48px);border-block:1px solid var(--line)}
-.deep > summary{cursor:pointer;padding:16px 0;font-size:16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:12px}
-.deep > summary::-webkit-details-marker{display:none}
-.deep > summary::before{content:"+";font-family:var(--mono);font-weight:400;flex:none;width:24px;height:24px;border:1px solid var(--ink-2);border-radius:50%;display:grid;place-items:center;line-height:1}
-.deep[open] > summary::before{content:"−"}
-.deep .steps{margin-top:8px;padding-bottom:clamp(20px,3vw,32px)}
+/* v39: real footage, paper panels, one recorded pinch, videos next to the numbers they belong to */
+.film{margin-bottom:clamp(36px,5vw,64px)}
+.film-vid{aspect-ratio:2/1}
+.vbtn{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border:0;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.vbtn svg{width:14px;height:14px;fill:currentColor}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin:clamp(32px,4.5vw,56px) 0}
+.panels figure{min-width:0}
+.pimg{aspect-ratio:3/2;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:14px;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.panels figcaption{margin-top:12px;font-size:15.5px;color:var(--ink-2)}
+.panels b{display:block;font-family:var(--display);font-stretch:108%;font-weight:650;font-size:18px;color:var(--ink);margin-bottom:2px}
+.pinch{--cg:#db2777;--ch:#7c3aed}              /* the current curves: other colours than the distance curves above them */
+.pinch .legend b{color:var(--ink);font-weight:650}
+.pinch .lg{font-family:var(--text);font-size:14px;fill:var(--ink-2)} .pinch .lg.t{fill:var(--ink);font-weight:650}
+.pinch-plot{margin-top:12px}
+.pinch-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.pinch .ph{font-family:var(--text);font-size:13.5px;fill:var(--muted)}
+.pinch .ph.now{fill:var(--ink);font-weight:650}
+.legend i.wall{background:repeating-linear-gradient(90deg,var(--loop) 0 5px,transparent 5px 8px)}
+.pinch-foot{display:flex;align-items:center;gap:16px;margin-top:10px}
+.pinch-foot p{font-size:16.5px;color:var(--ink);min-height:3.1em;display:flex;align-items:center;min-width:0}
+.why{margin-top:clamp(14px,2vw,24px);margin-bottom:0}
+.why .avg{display:flex;flex-direction:column}
+.why .avg .proc{margin:0;font-size:15px;color:var(--ink-2)}
+.why .avg svg,.why .avg img{display:block;width:100%;height:auto;margin:auto 0;padding-block:18px 6px}
+.why .avg svg + .proc{font-size:13.5px;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(24px,3.4vw,40px)}
+.trio.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio figure{min-width:0}
+.trio.two .demo-vid{aspect-ratio:16/9}
+.trio figcaption{display:grid;gap:1px;margin-top:10px;font-size:14.5px}
+.trio figcaption b{font-weight:650;font-size:16px}
+.trio figcaption span{color:var(--muted)}
+.trio strong{font-weight:600}
+.trio strong.ok{color:var(--hand-ink)} .trio strong.no{color:var(--glove-ink)}
+.cmp .alt .track i{background:repeating-linear-gradient(135deg,var(--off) 0 3px,color-mix(in srgb,var(--off) 45%,transparent) 3px 6px)}
+.player{margin-bottom:clamp(28px,4vw,44px)}
+.player .run{margin-bottom:0}
+.demo-vid.phone{aspect-ratio:836/540}
+.demo-vid.twin{aspect-ratio:4/3}
+.stat .what{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:0}
+.stat .num{font-family:var(--display);font-stretch:114%;font-weight:700;font-size:clamp(52px,6.2vw,84px);line-height:1;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--hand-ink)}
+.stat .num small{font-size:.5em;font-weight:600;letter-spacing:-.01em}
+.run-extra + h3{margin-top:24px}
+.seq{counter-reset:q;display:grid;gap:12px}
+.seq li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:16px;color:var(--ink-2)}
+.seq li::before{counter-increment:q;content:counter(q);font-family:var(--mono);font-size:12.5px;color:var(--ink);border:1px solid var(--ink-2);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+@media (max-width:900px){ .panels{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:700px){ .trio,.trio.two{grid-template-columns:minmax(0,1fr)} .pinch-foot{align-items:flex-start} }
 /* the 3D could not start: a still of the hero, a line of text in the other views */
 .nogl #heroStage .ratio{background:url("assets/hero.jpg") center/cover no-repeat}
 .nogl #heroStage canvas,.nogl #heroStage .loading,.nogl .stage .hint{display:none}
 .nogl .stage:not(#heroStage) .ratio::after{content:"This interactive 3D view could not start in this browser.";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--stage-ink)}
 @media (max-width:900px){
-  .big3,.kpis,.kpis.two,.states,.faq,.kpi.wide{grid-template-columns:minmax(0,1fr)}
+  .big3,.kpis,.kpis.two,.states,.kpi.wide{grid-template-columns:minmax(0,1fr)}
   .state .when{min-height:0}
   .nogl #heroStage .ratio{background-image:url("assets/hero_43.jpg")}
 }
@@ -377,17 +385,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 }
 
 @media (max-width:900px){
-  .hero-top,.split,.modes,.steps,.next{grid-template-columns:minmax(0,1fr)}
+  .hero-top,.split{grid-template-columns:minmax(0,1fr)}
   .claims{grid-template-columns:minmax(0,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero .stage,.replay .stage{--ar:4/3}
-  .slot.wide{grid-column:span 2}
 }
 @media (max-width:520px){
   .affil{--k:1.3;gap:18px 24px}
   body{font-size:16px}
-  .slots{grid-template-columns:minmax(0,1fr)} .slot.wide{grid-column:auto}
   .facts{grid-template-columns:minmax(0,1fr)}
   .nav nav a{padding:8px 7px}
 }
@@ -399,7 +404,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><i></i>Motor Glove</a>
+    <a class="brand" href="#top"><i></i>FIGlove</a>
     <nav aria-label="Sections">
       <a href="#results">Results</a>
       <a href="#skeleton">Hardware</a>
@@ -416,7 +421,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <h1><span>Motor</span><span class="l2">Glove</span></h1>
+      <h1><span>FI</span><span class="l2">Glove</span></h1>
       <div>
         <p class="lede"><b>A 13-joint force-feedback glove and a robot hand with the same joints.</b> Move your fingers and the hand copies them, joint for joint. When its fingertips touch something, the glove's motors push back on yours.</p>
         <div class="links" aria-label="Resources">
@@ -425,6 +430,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <span class="chip">CAD <small>soon</small></span>
         </div>
       </div>
+    </div>
+
+    <div class="authors" data-nozh>
+      <ul aria-label="Authors">
+        <li><span>Pengfei Ye</span><sup>1,4</sup></li>
+        <li><a href="https://yuxiang-ma.github.io/" target="_blank" rel="noopener">Yuxiang Ma</a><sup>1</sup></li>
+        <li><a href="https://matthiasjammot.com/" target="_blank" rel="noopener">Matthias Jammot</a><sup>2</sup></li>
+        <li><a href="https://teoren0217.github.io/" target="_blank" rel="noopener">Tian-Ao Ren</a><sup>3</sup></li>
+        <li><a href="https://jxu.ai/" target="_blank" rel="noopener">James Jingxi Xu</a><sup>3</sup></li>
+        <li><a href="https://people.csail.mit.edu/frankzydou/" target="_blank" rel="noopener">Zhiyang Dou</a><sup>1</sup></li>
+        <li><a href="https://haonan16.github.io/" target="_blank" rel="noopener">Haonan Chen</a><sup>2</sup></li>
+        <li><a href="https://rayxsong.com/" target="_blank" rel="noopener">Yuxin Ray Song</a><sup>1</sup></li>
+        <li><a href="https://annamei1.github.io/" target="_blank" rel="noopener">Anna Mei</a><sup>2</sup></li>
+        <li><a href="https://sites.mit.edu/jiaji/" target="_blank" rel="noopener">Jiaji Li</a><sup>1</sup></li>
+        <li><a href="https://people.csail.mit.edu/wojciech/" target="_blank" rel="noopener">Wojciech Matusik</a><sup>1</sup></li>
+        <li><a href="https://profiles.stanford.edu/mark-cutkosky" target="_blank" rel="noopener">Mark Cutkosky</a><sup>3</sup></li>
+        <li><a href="https://maal.hkust.edu.hk/people/molong-duan/" target="_blank" rel="noopener">Molong Duan</a><sup>4</sup></li>
+        <li><a href="https://hankyang.seas.harvard.edu/" target="_blank" rel="noopener">Heng Yang</a><sup>2</sup></li>
+        <li><a href="https://persci.mit.edu/people/adelson/" target="_blank" rel="noopener">Edward H. Adelson</a><sup>1</sup></li>
+      </ul>
+      <p><span><sup>1</sup>MIT CSAIL</span><span><sup>2</sup>Harvard</span><span><sup>3</sup>Stanford</span><span><sup>4</sup>HKUST</span></p>
     </div>
 
     <ul class="affil" aria-label="Affiliations">
@@ -480,15 +506,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <div class="on"><span class="n">Trained with feedback</span><span class="track"><i style="--v:75%"></i></span><b>15 of 20</b></div>
           <div class="off"><span class="n">Trained without</span><span class="track"><i style="--v:35%"></i></span><b>7 of 20</b></div>
         </div>
-        <p class="say">Two π0.5 policies, each run 20 times with no operator. One learned from the feedback-on demonstrations and also sees the hand's motor currents; the other is plain π0.5. On blueberries: 70% vs 40%.</p>
+        <p class="say">Two π0.5 policies, each run 20 times with no operator. One learned from the feedback-on demonstrations and also sees the hand's motor currents; the other is plain π0.5, and giving it the currents too does not help. On blueberries: 70% vs 40%.</p>
         <a class="more" href="#chipPolicy">Policy runs</a>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="overview">
   <div class="wrap">
+    <figure class="film" data-film>
+      <div class="demo-vid film-vid">
+        <video src="assets/clips/overview.mp4" poster="assets/clips/overview.jpg" muted playsinline preload="metadata" aria-label="Top view, real speed. On the left the robot hand, on the right the operator's hand in the glove. The robot hand copies the finger motion, then holds a ball, then a potato chip."></video>
+        <span class="vtag" style="left:12px;top:12px">Robot hand</span>
+        <span class="vtag" style="right:12px;top:12px">Operator's glove</span>
+        <span class="vtag" style="left:12px;bottom:12px">Real speed</span>
+      </div>
+      <figcaption class="proc">One operator, seen from above: moving freely, holding a ball, pinching a potato chip.</figcaption>
+    </figure>
     <ul class="claims">
       <li><h3>The same 13 joints on both</h3><p>The robot hand repeats the glove's joint axes: all parallel in CAD, ten exactly coincident, the middle finger's within 4 mm. A glove angle is sent to the hand as it is, with no retargeting.</p></li>
       <li><h3>Force worked out at the fingertip</h3><p>When an object stops one of the hand's fingertips, a force is computed at that fingertip and shared over the joints of the same finger on the glove.</p></li>
@@ -543,6 +578,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="mech-text" id="mechText" aria-live="polite"></div>
     </div>
 
+    <div class="panels">
+      <figure><div class="pimg"><img src="assets/fig/axes_human.webp" width="1029" height="807" loading="lazy" alt="The operator's left hand with the 13 joint axes marked: MCP and PIP of index, middle and ring finger, and CMC, MCP and IP of the thumb. The ring finger's MCP motor sits outside the little finger, the middle finger's on the back of the hand."></div>
+        <figcaption><b>On your hand</b>Every motor axis sits on a joint. Where a motor does not fit, a rod or a linkage carries the axis there.</figcaption></figure>
+      <figure><div class="pimg"><img src="assets/fig/axes_same.webp" width="1412" height="835" loading="lazy" alt="Line drawing of the robot hand with its 9 flexion and 4 abduction axes, next to a photo of the glove worn on the operator's hand, with the same 13 axes."></div>
+        <figcaption><b>On the robot hand and the glove</b>The same 13 axes: nine for flexion, four for abduction.</figcaption></figure>
+      <figure><div class="pimg"><img src="assets/fig/ring_tilt.webp" width="1090" height="607" loading="lazy" alt="CAD view of the ring-finger module: MCP flexion axis tilted 34.8 degrees toward the palm, motor outside the little finger."></div>
+        <figcaption><b>The ring finger leans in</b>Its base is tilted 34.8° toward the palm, so the fingertip meets the thumb face to face.</figcaption></figure>
+    </div>
+
     <div class="tablebox">
       <table>
         <thead><tr><th></th><th class="g-ink">Glove · leader</th><th class="h-ink">Hand · follower</th></tr></thead>
@@ -551,10 +595,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <tr><th>Servos</th><td>9 × XL330-M288, 4 × XL330-M077 at PIP / IP</td><td>13 × XL330-M288</td></tr>
           <tr><th>Transmission</th><td>Closed-chain linkages around the finger</td><td>Direct drive, one servo per joint</td></tr>
           <tr><th>Control mode</th><td>Voltage (PWM)</td><td>On-motor position loop, current-limited</td></tr>
-          <tr><th>Control loop</th><td colspan="2">One PC loop over both buses, about 540 Hz</td></tr>
+          <tr><th>Control loop</th><td colspan="2">One PC loop over both buses, above 500 Hz</td></tr>
           <tr><th>Bus</th><td>OpenRB-150 with our 3 Mbps DMA bridge firmware</td><td>U2D2, 3 Mbps</td></tr>
           <tr><th>Force sensing</th><td>Motor current</td><td>Motor current</td></tr>
           <tr><th>Mass, CAD</th><td>478 g</td><td>441 g</td></tr>
+          <tr><th>Parts cost</th><td>under $400</td><td>under $400</td></tr>
         </tbody>
       </table>
     </div>
@@ -566,7 +611,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="head">
       <p class="eyebrow">How it works</p>
       <h2 class="title">Angles go out, force comes back.</h2>
-      <p class="sub">Two signals pass between the glove and the hand, about 540 times a second. Your joint angles go to the hand. An estimate of the force on its fingertips comes back, and the glove's motors push on your fingers with it.</p>
+      <p class="sub">Two signals pass between the glove and the hand, more than 500 times a second. Your joint angles go to the hand. An estimate of the force on its fingertips comes back, and the glove's motors push on your fingers with it.</p>
     </div>
 
     <figure class="fig">
@@ -577,7 +622,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
             <marker id="aH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="cap h" d="M0 0L10 5L0 10z"/></marker>
           </defs>
           <rect class="d-pc" x="256" y="24" width="648" height="352" rx="22"/>
-          <text class="d-m" x="276" y="364">PC · ABOUT 540 TIMES A SECOND</text>
+          <text class="d-m" x="276" y="364">PC · 500+ TIMES A SECOND</text>
 
           <rect class="d-box" x="16" y="130" width="170" height="200" rx="16" style="stroke:var(--glove)"/>
           <text class="d-t" x="34" y="164">Glove</text>
@@ -679,98 +724,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
     <div class="demo-head">
       <div>
-        <h3>Questions we get asked</h3>
+        <h3>One pinch, start to finish</h3>
+        <p>The three states in one recorded pinch between the thumb and the index finger.</p>
       </div>
     </div>
-    <div class="faq">
-      <div>
-        <h3>Where is the position controller?</h3>
-        <p>Inside the servos. Every servo in the hand runs its own position loop with a current limit, and the PC only moves the target. The glove's servos take a voltage command and have no position loop, except while holding: then the joints of the two fingers in the grasp use the servo's position loop, with P and D gains, to keep the surface in place. The PC never closes a position loop across the bus.</p>
+    <figure class="avg pinch" id="pinchFig">
+      <div class="legend" aria-hidden="true">
+        <b>Fingertip distance</b>
+        <span><i style="background:var(--glove)"></i>glove</span>
+        <span><i style="background:var(--hand)"></i>robot hand</span>
+        <span><i class="wall"></i>the wall the glove holds</span>
       </div>
-      <div>
-        <h3>Is anything low-pass filtered?</h3>
-        <p>Yes, in four places. The hand's target angles at 15 Hz, to remove encoder steps and hand tremor. The glove's joint velocity at 25 Hz, which the friction feed-forward needs. Inside the force calculation, the hand's measured position at 2 Hz while it is touching, so that the hand shaking against the object is not sent back as force. And the feedback torque on the four PIP and IP joints at 15 Hz.</p>
+      <div class="pinch-plot" id="pinchPlot" role="img" aria-label="One recorded pinch over 2.4 seconds. Fingertip gap: both close from about 100 mm; at contact the glove closes a little further than the hand; then the gap is held near 53 mm until release. Motor current: the hand's current peaks at contact near 470 mA and falls once the gap is held; the glove's current follows."></div>
+      <div class="pinch-foot">
+        <button class="btn" id="pinchBtn" aria-pressed="true">Pause</button>
+        <p id="pinchSay"></p>
       </div>
-      <div>
-        <h3>How is force sensed without a force sensor?</h3>
-        <p>It is estimated. When an object holds a fingertip back, the servo stops short of its target. The distance between where the fingertip was told to be and where it is becomes the depth of a spring, and the spring gives the force. Contact itself is detected from motor current: each joint has a model of what it draws when moving freely, and a joint that draws more than that and has stopped is touching something.</p>
-      </div>
-      <div>
-        <h3>Does the glove reproduce the real contact force?</h3>
-        <p>No. It is a clear cue that grows with the hand's force, not a one-to-one copy. While holding, the relation runs the other way: the glove holds a stiff surface, and how far you press into it sets how hard the hand grips.</p>
-      </div>
+      <figcaption class="proc">Fingertip distance is thumb to index finger. Motor current is the largest one on each side. Shown four times slower than real time.</figcaption>
+    </figure>
+    <div class="kpis two why">
+      <figure class="avg">
+        <h4 class="fig-title">Why the force is worked out at the fingertip</h4>
+        <p class="proc">Send each joint's current straight back to the same joint, and in a pinch the pushes nearly cancel. Work out one force at the fingertip first, and 17 times more of it reaches your fingers.</p>
+        <svg id="tipPlot" viewBox="0 0 520 100" role="img" aria-label="Bar chart. Net force pushing a pinch apart: 0.05 newtons joint by joint, 0.84 newtons from the fingertip."></svg>
+        <p class="proc">Net force that pushes a pinch apart, in newtons.</p>
+      </figure>
+      <figure class="avg">
+        <h4 class="fig-title">What a milliamp means in newtons</h4>
+        <p class="proc">Neither device has a force sensor, so both robot hands were pressed against a load cell once. At 100 mA above its free-motion current, our hand presses with 2.4 N and Wuji Hand 2 with 0.5 N.</p>
+        <img src="assets/fig/force_cal.webp" width="1201" height="434" loading="lazy" alt="Fingertip force against motor current for our hand and for Wuji Hand 2, measured with a load cell. Both curves rise and level off near 5 newtons.">
+      </figure>
     </div>
-
-    <div class="demo-head">
-      <div>
-        <h3>Two choices that made it stable</h3>
-        <p>Both follow from a delay we measured. A command sent over the bus acts about 7 ms later, and a full round trip takes about 14 ms.</p>
-      </div>
-    </div>
-    <div class="modes">
-      <article class="mode">
-        <p class="who g-ink">Glove</p>
-        <h3>Its motors are driven by voltage, <em>not by current</em></h3>
-        <ol>
-          <li><span><b>In current mode the motor loses its own damping.</b> The servo's current loop cancels the back-EMF. On the small PIP and IP servos (M077) that leaves 0.45 mN·m·s/rad.</span></li>
-          <li><span><b>A spring that acts 7 ms late takes damping away.</b> A virtual spring of 0.8 N·m/rad through that delay removes 5.6 mN·m·s/rad, more than the motor has. The joint oscillated at 6.6 Hz and jumped when released.</span></li>
-          <li><span><b>In voltage mode the back-EMF damping stays, with no delay.</b> It is 21 mN·m·s/rad on the M288 and 1.3–1.8 on the M077. While the hand moves freely we cancel it in software, so the glove stays light. In contact we leave it in.</span></li>
-        </ol>
-        <div class="plot">
-          <h4>Damping the motor has, against the damping a late spring removes</h4>
-          <p>mN·m·s/rad, measured on our servos. The dashed line is the 5.6 that the spring removes.</p>
-          <svg id="dampPlot" viewBox="0 0 520 168" role="img" aria-label="Bar chart. Current mode M077 0.45; voltage mode M077 1.3 to 1.8; voltage mode M288 21. Threshold 5.6."></svg>
-          <p>The M077 joints stay below the line even in voltage mode. They get a lower stiffness limit and the 15 Hz torque filter.</p>
-        </div>
-      </article>
-      <article class="mode">
-        <p class="who h-ink">Hand</p>
-        <h3>Each servo runs its own position loop, <em>not a torque loop on the PC</em></h3>
-        <ol>
-          <li><span><b>A torque loop through the bus is too slow.</b> Closed on the PC it sees the 14 ms round trip and oscillates above 8 Hz.</span></li>
-          <li><span><b>The servo's built-in loop has no bus in it.</b> It is position control with a current limit. The PC only moves the target.</span></li>
-          <li><span><b>Grip force is still commanded, through the target.</b> Once an object stops the finger, the servo turns the remaining error into current. We move the target a further three times that error, so a firmer squeeze on the glove becomes a firmer grip.</span></li>
-        </ol>
-        <div class="plot">
-          <h4>Hand current against how far the operator squeezes into the surface</h4>
-          <p>mA, thumb plus the opposing finger, medians per depth from a 568 s recording.</p>
-          <svg id="gripPlot" viewBox="0 0 520 168" role="img" aria-label="Bar chart. Squeeze 0 to 1 mm: 112 mA. 2 to 3 mm: 279 mA. 4.5 to 7 mm: 651 mA."></svg>
-          <p>The glove's current rises with it: 27, 68, 147 mA on the M288 joints.</p>
-        </div>
-      </article>
-    </div>
-
-    <details class="deep">
-      <summary>More detail: detecting contact, computing the force, holding a grasp</summary>
-      <div class="steps">
-        <article class="step">
-          <p class="n">Detect</p>
-          <h3>Contact is noticed in tens of milliseconds</h3>
-          <p>Each hand joint has a model of the current it draws in free motion: Coulomb and viscous friction, inertia, gravity. Contact is suspected when the measured current exceeds the model by 25–29 mA. It is confirmed when the joint has actually stopped, with its target still ahead, for 30 ms.</p>
-          <div class="kv"><span>threshold <b>150 → 25–29 mA</b></span><span>latency in simulation <b>291 → 24–43 ms</b></span></div>
-        </article>
-        <article class="step">
-          <p class="n">Render</p>
-          <h3>The force is computed at the fingertip</h3>
-          <p>In a pinch, six or seven joints are each off by a degree or less. A spring on each joint adds up to almost nothing at the finger pads. So we take how far the hand's fingertip is held back, put a one-sided spring there, and map the force to the glove's joints through its Jacobian.</p>
-          <div class="eq">p = J_hand (q_target − q_hand)<br>F = −k p<br>τ = J_gloveᵀ F</div>
-          <div class="kv"><span>k <b>1000 N/m</b>, up to <b>8 N</b> per finger</span><span>thumb–middle separating force <b>0.05 → 0.84 N</b></span></div>
-        </article>
-        <article class="step">
-          <p class="n">Hold</p>
-          <h3>The held surface follows your hand sideways</h3>
-          <p>A spring sent through a 14 ms loop cannot be made stiff, so a grasp is held by the glove servos' position loop. Every cycle the held pose is reset to the glove's current pose with only the fingertip distance restored. The correction is weighted by each motor's torque constant, so what you feel is a force along the line between the two fingertips and nothing sideways.</p>
-          <div class="eq">q_wall ← q − (w∘c) · c·(q − q_wall) / c·(w∘c)<br>c = ∂d/∂q, the gradient of the fingertip distance · w = 1/K_t</div>
-          <div class="kv"><span>sideways error while holding <b>0.25°</b> (95th pct)</span><span>object rotation per pinch, feedback vs none: index <b>32° vs 22°</b>, middle <b>45° vs 41°</b>, ring <b>34° vs 25°</b></span></div>
-        </article>
-        <article class="step">
-          <p class="n">Admit</p>
-          <h3>Only a real grasp is held</h3>
-          <p>Three checks came out of replaying 71 recorded grasps. Both fingers must press toward each other. There must be something between the hand's fingertips, judged by the signed gap between their CAD shapes. And the hold ends when the object is gone, judged by a signed distance so that a hard squeeze is never mistaken for it.</p>
-          <div class="kv"><span>zero offsets from self-contact: glove <b>0.5 mm</b>, hand <b>1.1 mm RMS</b></span></div>
-        </article>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -779,7 +763,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="head">
       <p class="eyebrow">Replay</p>
       <h2 class="title">One recorded session, replayed.</h2>
-      <p class="sub">Six clips from a 568-second recording with feedback on. Both models follow the logged joint angles. The lanes show motor current on each side, processed the same way, and when the pinch was locked.</p>
+      <p class="sub">Six clips from one recording with feedback on. Both models follow the logged joint angles. The lanes show motor current on each side, processed the same way, and when the pinch was locked.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Recorded clips" id="clipTabs"></div>
     <p class="clipnote" id="clipNote" aria-live="polite"></p>
@@ -809,7 +793,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="head">
       <p class="eyebrow">Teleoperation</p>
       <h2 class="title">With feedback, a lighter grip.</h2>
-      <p class="sub">A person wears the glove and drives the robot hand through two tasks, potato chips and blueberries. Each task was recorded with the feedback on and with it off. With feedback the hand grips more lightly, and no chip breaks.</p>
+      <p class="sub">A person wears the glove and drives the robot hand through three tasks. Potato chips and blueberries were recorded with the feedback on and with it off: with feedback the hand grips more lightly, and no chip breaks.</p>
     </div>
     <div class="demo-head task-first" id="chips">
       <div>
@@ -967,12 +951,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div>
         <p class="doer human">Teleoperated · a person wears the glove</p>
         <h3>Task 3: a light bulb, thumb and index finger</h3>
-        <p>The bulb sits loosely in its socket. The operator pinches its neck, rolls it between thumb and index finger, lets go and pinches again, about twenty times, until a patch of black tape on the bulb comes round to the camera. Then the hand pulls the chain switch and the lamp lights. While the fingers hold the bulb the glove holds the distance between them, so rolling does not loosen the grip.</p>
+        <p>The bulb sits loosely in its socket. The hand screws it in between two fingertips, then pulls the chain switch. 70 demonstrations, with feedback on.</p>
       </div>
     </div>
-    <div class="kpi clip clip-one">
-      <video src="assets/clips/bulb_teleop.mp4" muted playsinline loop controls preload="metadata" aria-label="Head camera view of the teleoperated robot hand twisting a light bulb into its socket and pulling the chain switch; the lamp lights"></video>
-      <p class="say">One demonstration, head camera, 4× speed.</p>
+    <div class="player" data-runs="bulbDemo">
+      <div class="run-extra">
+        <ol class="seq">
+          <li>Pinch the neck of the bulb between thumb and index finger.</li>
+          <li>Roll it. The glove holds the distance between the fingertips, so the grip does not loosen.</li>
+          <li>Let go, open, pinch again.</li>
+          <li>When the black tape on the bulb faces the camera, pull the chain. The lamp lights.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -987,86 +977,112 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="demo-head" id="chipPolicy">
       <div>
         <p class="doer robot">Autonomous · no operator</p>
-        <h3>Potato chips: the policy trained with feedback finishes more often and grips lighter</h3>
-        <p>Two π0.5 policies, one per set of 70 demonstrations. The feedback-on policy also takes the hand's recent joint angles and motor currents as input; the feedback-off policy is plain π0.5. Each ran the arm and the hand on its own 20 times.</p>
+        <h3>Potato chips: the policy trained with feedback finishes more often and crushes nothing</h3>
+        <p>Three π0.5 policies, 20 runs each. The first learned from the 70 demonstrations with feedback, and also takes the hand's motor currents as input. The second is plain π0.5 on the 70 demonstrations without feedback. The third learned from those same demonstrations but gets the currents too, so it has the same inputs as the first.</p>
       </div>
     </div>
-    <div class="kpis two">
+    <div class="kpis">
       <div class="kpi">
         <p class="what">Success</p>
         <p class="num">75<small>%</small><span class="vs">vs 35%</span></p>
-        <div class="cmp" style="--nw:10.6em" role="img" aria-label="Policy success on chips: 15 of 20 runs when trained on feedback-on demonstrations, 7 of 20 when trained on feedback-off demonstrations">
-          <div class="on"><span class="n">Trained with feedback</span><span class="track"><i style="--v:75%"></i></span><b>15 of 20</b></div>
-          <div class="off"><span class="n">Trained without</span><span class="track"><i style="--v:35%"></i></span><b>7 of 20</b></div>
+        <div class="cmp" style="--nw:10.4em" role="img" aria-label="Policy success on chips: 15 of 20 runs when trained on feedback-on demonstrations, 7 of 20 when trained on feedback-off demonstrations, 6 of 20 when that policy also sees motor currents">
+          <div class="on"><span class="n">With feedback</span><span class="track"><i style="--v:75%"></i></span><b>15 of 20</b></div>
+          <div class="off"><span class="n">Without</span><span class="track"><i style="--v:35%"></i></span><b>7 of 20</b></div>
+          <div class="off alt"><span class="n">Without, sees currents</span><span class="track"><i style="--v:30%"></i></span><b>6 of 20</b></div>
         </div>
-        <p class="say">Runs with both chips in the bowl, out of 20 for each policy.</p>
+        <p class="say">Runs with both chips in the bowl. Seeing the currents does not make up for demonstrations recorded without feedback.</p>
+      </div>
+      <div class="kpi">
+        <p class="what">Runs with a crushed chip</p>
+        <p class="num">0<span class="vs">vs 6</span></p>
+        <div class="cmp" style="--nw:10.4em" role="img" aria-label="Runs with a crushed chip: 0 of 20 when trained on feedback-on demonstrations, 6 of 20 when trained on feedback-off demonstrations, 3 of 20 when that policy also sees motor currents">
+          <div class="on"><span class="n">With feedback</span><span class="track"><i style="--v:0%"></i></span><b>0 of 20</b></div>
+          <div class="off"><span class="n">Without</span><span class="track"><i style="--v:30%"></i></span><b>6 of 20</b></div>
+          <div class="off alt"><span class="n">Without, sees currents</span><span class="track"><i style="--v:15%"></i></span><b>3 of 20</b></div>
+        </div>
+        <p class="say">Out of 20 runs for each policy.</p>
       </div>
       <div class="kpi">
         <p class="what">Grip current</p>
         <p class="num">−32<small>%</small></p>
-        <div class="cmp" style="--nw:10.6em" role="img" aria-label="Policy grip current on chips: 154 milliamps when trained on feedback-on demonstrations, 227 when trained on feedback-off demonstrations">
-          <div class="on"><span class="n">Trained with feedback</span><span class="track"><i style="--v:67.7%"></i></span><b>154 mA</b></div>
-          <div class="off"><span class="n">Trained without</span><span class="track"><i style="--v:100%"></i></span><b>227 mA</b></div>
+        <div class="cmp" style="--nw:10.4em" role="img" aria-label="Policy grip current on chips: 154 milliamps when trained on feedback-on demonstrations, 227 when trained on feedback-off demonstrations, 308 when that policy also sees motor currents">
+          <div class="on"><span class="n">With feedback</span><span class="track"><i style="--v:50%"></i></span><b>154 mA</b></div>
+          <div class="off"><span class="n">Without</span><span class="track"><i style="--v:73.7%"></i></span><b>227 mA</b></div>
+          <div class="off alt"><span class="n">Without, sees currents</span><span class="track"><i style="--v:100%"></i></span><b>308 mA</b></div>
         </div>
-        <p class="say">Over the pinches that carried a chip in finished runs, p &lt; 0.01. The demonstrations they learned from: 150 and 276 mA.</p>
+        <p class="say">First against second policy, over the pinches that carried a chip in finished runs, p &lt; 0.01. The demonstrations they learned from: 150 and 276 mA.</p>
       </div>
     </div>
-
-    <div class="demo-head" id="wujiPolicy">
-      <div>
-        <p class="doer robot">Autonomous · no operator</p>
-        <h3>The same glove on a different hand: Wuji Hand 2</h3>
-        <p>The glove also teleoperates Wuji Hand 2, a commercial hand with 20 joints and its own finger proportions. Glove angles are retargeted to it, and the force sent back to the glove comes from how far Wuji's fingers are held back from where they were sent. 70 potato-chip and 70 blueberry demonstrations were recorded this way, and a π0.5 policy was trained on each, as on our hand with Wuji's recent joint angles and motor currents as input. Each then ran on its own 20 times.</p>
-      </div>
+    <div class="trio" data-film>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/tri_chip_on.mp4" muted playsinline preload="metadata" aria-label="Head camera, potato chips, policy taught with feedback: both chips in the bowl"></video><span class="vtag" style="right:10px;top:10px">8× speed</span></div>
+        <figcaption><b>Taught with feedback</b><span>Input: cameras, joints, motor currents</span><strong class="ok">Both chips in the bowl</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/tri_chip_off.mp4" muted playsinline preload="metadata" aria-label="Head camera, potato chips, policy taught without: a chip is crushed"></video><span class="vtag" style="right:10px;top:10px">8× speed</span></div>
+        <figcaption><b>Taught without</b><span>Input: cameras, joints</span><strong class="no">A chip is crushed</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/tri_chip_offc.mp4" muted playsinline preload="metadata" aria-label="Head camera, potato chips, policy taught without, sees currents: a chip is crushed"></video><span class="vtag" style="right:10px;top:10px">8× speed</span></div>
+        <figcaption><b>Taught without, sees currents</b><span>Input: cameras, joints, motor currents</span><strong class="no">A chip is crushed</strong></figcaption>
+      </figure>
     </div>
-    <div class="kpis two">
-      <div class="kpi">
-        <p class="what">Potato chips on Wuji Hand 2</p>
-        <p class="num">55<small>%</small></p>
-        <div class="cmp" style="--nw:8.6em" role="img" aria-label="Policy success on chips: 11 of 20 runs on Wuji Hand 2, 15 of 20 on our hand, both trained on feedback-on demonstrations">
-          <div class="on"><span class="n">Wuji Hand 2</span><span class="track"><i style="--v:55%"></i></span><b>11 of 20</b></div>
-          <div class="on ref"><span class="n">Our hand</span><span class="track"><i style="--v:75%"></i></span><b>15 of 20</b></div>
-        </div>
-        <p class="say">Runs with both chips in the bowl. Both policies learned from feedback-on demonstrations recorded with the same glove.</p>
-      </div>
-      <div class="kpi">
-        <p class="what">Blueberries on Wuji Hand 2</p>
-        <p class="num">50<small>%</small></p>
-        <div class="cmp" style="--nw:8.6em" role="img" aria-label="Policy success on blueberries: 10 of 20 runs on Wuji Hand 2, 14 of 20 on our hand, both trained on feedback-on demonstrations">
-          <div class="on"><span class="n">Wuji Hand 2</span><span class="track"><i style="--v:50%"></i></span><b>10 of 20</b></div>
-          <div class="on ref"><span class="n">Our hand</span><span class="track"><i style="--v:70%"></i></span><b>14 of 20</b></div>
-        </div>
-        <p class="say">Runs with all three berries in the bowl. A run of each task on Wuji is among the videos below.</p>
-      </div>
+    <div class="trio two" data-film>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/close_on.mp4" muted playsinline preload="metadata" aria-label="Wrist camera, slow motion: the fingertips of the policy taught with feedback hold a potato chip, which stays whole"></video><span class="vtag" style="left:10px;top:10px">Wrist camera</span><span class="vtag" style="right:10px;top:10px">0.4× speed</span></div>
+        <figcaption><b>Taught with feedback</b><strong class="ok">The chip stays whole</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/close_off.mp4" muted playsinline preload="metadata" aria-label="Wrist camera, slow motion: the fingertips of the policy taught without feedback, which sees motor currents, close on a potato chip and break it"></video><span class="vtag" style="left:10px;top:10px">Wrist camera</span><span class="vtag" style="right:10px;top:10px">0.4× speed</span></div>
+        <figcaption><b>Taught without, sees currents</b><strong class="no">The chip breaks</strong></figcaption>
+      </figure>
     </div>
+    <div class="player" data-runs="chips"></div>
 
     <div class="demo-head" id="rollouts">
       <div>
         <p class="doer robot">Autonomous · no operator</p>
         <h3>Blueberries: the policy trained with feedback grips lighter</h3>
-        <p>Two π0.5 policies, one per set of 70 demonstrations. The feedback-on policy also takes the hand's recent joint angles and motor currents as input; the feedback-off policy is plain π0.5. Each policy ran the arm and the hand on its own 20 times, and their grip is measured exactly as the demonstrations' is.</p>
+        <p>The same three policies, trained on the blueberry demonstrations. Each ran the arm and the hand on its own 20 times.</p>
       </div>
     </div>
     <div class="kpis two">
       <div class="kpi">
         <p class="what">Success</p>
         <p class="num">70<small>%</small><span class="vs">vs 40%</span></p>
-        <div class="cmp" style="--nw:10.6em" role="img" aria-label="Policy success: 14 of 20 runs when trained on feedback-on demonstrations, 8 of 20 when trained on feedback-off demonstrations">
-          <div class="on"><span class="n">Trained with feedback</span><span class="track"><i style="--v:70%"></i></span><b>14 of 20</b></div>
-          <div class="off"><span class="n">Trained without</span><span class="track"><i style="--v:40%"></i></span><b>8 of 20</b></div>
+        <div class="cmp" style="--nw:10.4em" role="img" aria-label="Policy success on blueberries: 14 of 20 runs when trained on feedback-on demonstrations, 8 of 20 when trained on feedback-off demonstrations, 7 of 20 when that policy also sees motor currents">
+          <div class="on"><span class="n">With feedback</span><span class="track"><i style="--v:70%"></i></span><b>14 of 20</b></div>
+          <div class="off"><span class="n">Without</span><span class="track"><i style="--v:40%"></i></span><b>8 of 20</b></div>
+          <div class="off alt"><span class="n">Without, sees currents</span><span class="track"><i style="--v:35%"></i></span><b>7 of 20</b></div>
         </div>
-        <p class="say">Runs with all three berries in the bowl, out of 20 for each policy.</p>
+        <p class="say">Runs with all three berries in the bowl.</p>
       </div>
       <div class="kpi">
         <p class="what">Grip current</p>
         <p class="num">−26<small>%</small></p>
-        <div class="cmp" style="--nw:10.6em" role="img" aria-label="Policy grip current: 94 milliamps when trained on feedback-on demonstrations, 128 when trained on feedback-off demonstrations">
-          <div class="on"><span class="n">Trained with feedback</span><span class="track"><i style="--v:73.6%"></i></span><b>94 mA</b></div>
-          <div class="off"><span class="n">Trained without</span><span class="track"><i style="--v:100%"></i></span><b>128 mA</b></div>
+        <div class="cmp" style="--nw:10.4em" role="img" aria-label="Policy grip current on blueberries: 94 milliamps when trained on feedback-on demonstrations, 128 when trained on feedback-off demonstrations, 129 when that policy also sees motor currents">
+          <div class="on"><span class="n">With feedback</span><span class="track"><i style="--v:73.1%"></i></span><b>94 mA</b></div>
+          <div class="off"><span class="n">Without</span><span class="track"><i style="--v:99.5%"></i></span><b>128 mA</b></div>
+          <div class="off alt"><span class="n">Without, sees currents</span><span class="track"><i style="--v:100%"></i></span><b>129 mA</b></div>
         </div>
-        <p class="say">Over the pinches that held a berry in finished runs, p &lt; 0.001. The demonstrations they learned from: 103 and 150 mA.</p>
+        <p class="say">First against second policy, over the pinches that held a berry in finished runs, p &lt; 0.001. The demonstrations they learned from: 103 and 150 mA.</p>
       </div>
     </div>
+    <div class="trio" data-film>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/tri_bb_on.mp4" muted playsinline preload="metadata" aria-label="Head camera, blueberries, policy taught with feedback: all three berries in the bowl"></video><span class="vtag" style="right:10px;top:10px">12× speed</span></div>
+        <figcaption><b>Taught with feedback</b><span>Input: cameras, joints, motor currents</span><strong class="ok">All three berries in the bowl</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/tri_bb_off.mp4" muted playsinline preload="metadata" aria-label="Head camera, blueberries, policy taught without: berries left on the table"></video><span class="vtag" style="right:10px;top:10px">12× speed</span></div>
+        <figcaption><b>Taught without</b><span>Input: cameras, joints</span><strong class="no">Berries left on the table</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="demo-vid"><video src="assets/clips/tri_bb_offc.mp4" muted playsinline preload="metadata" aria-label="Head camera, blueberries, policy taught without, sees currents: a berry is crushed"></video><span class="vtag" style="right:10px;top:10px">12× speed</span></div>
+        <figcaption><b>Taught without, sees currents</b><span>Input: cameras, joints, motor currents</span><strong class="no">A berry is crushed</strong></figcaption>
+      </figure>
+    </div>
+    <div class="player" data-runs="clean retry"></div>
     <figure class="avg" id="polFig">
       <h4 class="fig-title">Hand current through a pinch: the demonstrations, then the policies</h4>
       <div class="legend" aria-hidden="true">
@@ -1087,26 +1103,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <figcaption class="proc">Top: mean hand current around the pinches that held a berry, aligned at the moment the middle finger closes; bands are 95% intervals. Bottom: one dot per demonstration or finished run.</figcaption>
       <details class="avg-table" hidden><summary>Show the runs</summary><div class="tablebox" id="polTable"></div></details>
     </figure>
-    <div class="demo-head" id="bulbPolicy">
+
+    <div class="demo-head" id="wujiPolicy">
       <div>
         <p class="doer robot">Autonomous · no operator</p>
-        <h3>Light bulb: twist it in, then pull the switch</h3>
-        <p>A π0.5 policy trained on the light-bulb demonstrations, with the hand's recent joint angles and motor currents as input. It ran the arm and the hand on its own 20 times.</p>
+        <h3>The same glove on a different hand: Wuji Hand 2</h3>
+        <p>The glove also drives Wuji Hand 2, a commercial hand with 20 joints and its own finger proportions. Only the mapping of the glove's angles changes; the force feedback works at the fingertips as before. One π0.5 policy was trained on 70 potato-chip demonstrations recorded this way and one on 70 blueberry demonstrations. Each ran on its own 20 times.</p>
       </div>
     </div>
     <div class="kpis two">
       <div class="kpi">
+        <p class="what">Potato chips on Wuji Hand 2</p>
+        <p class="num">55<small>%</small></p>
+        <div class="cmp" style="--nw:8.6em" role="img" aria-label="Policy success on chips: 11 of 20 runs on Wuji Hand 2, 15 of 20 on our hand, both trained on feedback-on demonstrations">
+          <div class="on"><span class="n">Wuji Hand 2</span><span class="track"><i style="--v:55%"></i></span><b>11 of 20</b></div>
+          <div class="on ref"><span class="n">Our hand</span><span class="track"><i style="--v:75%"></i></span><b>15 of 20</b></div>
+        </div>
+        <p class="say">Runs with both chips in the bowl. Both policies learned from feedback-on demonstrations recorded with the same glove.</p>
+      </div>
+      <div class="kpi">
+        <p class="what">Blueberries on Wuji Hand 2</p>
+        <p class="num">50<small>%</small></p>
+        <div class="cmp" style="--nw:8.6em" role="img" aria-label="Policy success on blueberries: 10 of 20 runs on Wuji Hand 2, 14 of 20 on our hand, both trained on feedback-on demonstrations">
+          <div class="on"><span class="n">Wuji Hand 2</span><span class="track"><i style="--v:50%"></i></span><b>10 of 20</b></div>
+          <div class="on ref"><span class="n">Our hand</span><span class="track"><i style="--v:70%"></i></span><b>14 of 20</b></div>
+        </div>
+        <p class="say">Runs with all three berries in the bowl.</p>
+      </div>
+    </div>
+    <div class="player" data-runs="wuji wujiBerry"></div>
+
+    <div class="demo-head" id="bulbPolicy">
+      <div>
+        <p class="doer robot">Autonomous · no operator</p>
+        <h3>Light bulb: twist it in, then pull the switch</h3>
+        <p>A π0.5 policy trained on the light-bulb demonstrations, with the hand's motor currents as input. It ran the arm and the hand on its own 20 times.</p>
+      </div>
+    </div>
+    <div class="player" data-runs="bulb">
+      <div class="run-extra stat">
         <p class="what">Lamp lit</p>
         <p class="num">80<small>%</small></p>
         <div class="cmp" style="--nw:8.6em" role="img" aria-label="Light bulb policy: the bulb was screwed in in 19 of 20 runs and the lamp was lit in 16 of 20 runs">
           <div class="on ref"><span class="n">Bulb screwed in</span><span class="track"><i style="--v:95%"></i></span><b>19 of 20</b></div>
           <div class="on"><span class="n">Lamp lit</span><span class="track"><i style="--v:80%"></i></span><b>16 of 20</b></div>
         </div>
-        <p class="say">Runs that twisted the bulb until the tape showed, and runs that then pulled the switch and lit the lamp.</p>
-      </div>
-      <div class="kpi clip">
-        <video src="assets/clips/bulb_policy.mp4" muted playsinline loop controls preload="metadata" aria-label="Head camera view of the robot hand twisting a light bulb on its own and pulling the chain switch; the lamp lights"></video>
-        <p class="say">One run, head camera, 4× speed.</p>
       </div>
     </div>
 
@@ -1114,87 +1155,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div>
         <p class="doer sim">Simulation · a language-model agent, no training</p>
         <h3>The same task in a digital twin</h3>
-        <p>A simulated copy of the scene: the arm, the hand, the lamp and its pull switch. A vision-language model drives the hand through atomic actions (move the hand, pinch until the motor current rises, roll the fingertips, release, pull down) and picks every number itself. No demonstration is replayed. The model looks up numbers measured in the demonstrations, such as where the fingers pinched and how far they rolled per twist, and watches the simulated camera for the tape.</p>
+        <p>A simulated copy of the arm, the hand, the lamp and its switch. A vision-language model drives the hand by choosing each pinch, roll and pull. No policy is trained and no demonstration is replayed; the model only looks up numbers measured in the demonstrations, such as where the fingers pinched and how far they rolled.</p>
       </div>
     </div>
-    <div class="kpis two">
-      <div class="kpi">
-        <p class="what">Lamp lit, in simulation</p>
-        <p class="num">20<small>/20</small></p>
-        <p class="say">Twenty runs, each with its own friction, bulb position and starting angle of the tape. The lamp counts as lit when the switch is on and most of the tape faces the camera. A run takes about 18 twists and 15 model calls.</p>
-      </div>
-      <div class="kpi clip">
-        <video src="assets/clips/bulb_twin.mp4" muted playsinline loop controls preload="metadata" aria-label="Simulated robot hand twisting a light bulb and pulling the chain switch; the simulated lamp lights"></video>
-        <p class="say">One run, rendered from the head camera's viewpoint, 2× speed.</p>
-      </div>
-    </div>
-
-    <div class="demo-head" id="media">
-      <div>
-        <p class="doer robot">Autonomous · no operator</p>
-        <h3>Uncut runs on the real robot</h3>
-        <p>One run of the potato-chip policy on our hand; two of the feedback-on blueberry policy, one where every pinch lands and one where it misses and recovers; one of the feedback-off blueberry policy, in which a berry gets squashed; and one potato-chip run and one blueberry run on Wuji Hand 2. The hand current runs under each video.</p>
-      </div>
-    </div>
-    <div class="tabs run-tabs" role="tablist" aria-label="Policy runs">
-      <button class="tab" role="tab" data-run="chips" aria-selected="true">Potato chips</button>
-      <button class="tab" role="tab" data-run="wuji" aria-selected="false">Wuji Hand 2: potato chips</button>
-      <button class="tab" role="tab" data-run="wujiBerry" aria-selected="false">Wuji Hand 2: blueberries</button>
-      <button class="tab" role="tab" data-run="clean" aria-selected="false">Blueberries: a clean run</button>
-      <button class="tab" role="tab" data-run="retry" aria-selected="false">Blueberries: a run with retries</button>
-      <button class="tab" role="tab" data-run="squash" aria-selected="false">Feedback off: a squashed berry</button>
-    </div>
-    <figure class="run">
+    <figure class="run" data-film>
       <div class="run-main">
-        <div class="demo-vid">
-          <video id="runVid" src="assets/clips/run_chip_a70.mp4" muted playsinline loop preload="metadata" aria-label="Head camera view of the robot arm and hand picking two potato chips into a bowl on their own, wrist camera inset, four times real speed"></video>
-          <span class="vtag" style="left:12px;top:12px">Head camera</span>
-          <span class="vtag" style="right:12px;top:12px" id="runSpeed">4× speed</span>
-          <span class="vtag" style="left:1.9%;bottom:calc(35.8% + 6px)">Wrist camera</span>
-        </div>
-        <div class="transport">
-          <button class="btn" id="runPlay" aria-pressed="true">Pause</button>
-          <div class="runline" id="runLine" role="slider" tabindex="0" aria-label="Position in the run" aria-valuemin="0" aria-valuenow="0"></div>
-          <output id="runClock">0 s</output>
-        </div>
-        <div class="legend run-legend" aria-hidden="true">
-          <span><i style="background:var(--ink-2);height:2px"></i>hand current</span>
-          <span><i class="k-carry"></i>carried to the bowl</span>
-          <span><i class="k-miss"></i>closed, nothing carried</span>
-        </div>
+        <div class="demo-vid twin"><video src="assets/clips/bulb_twin.mp4" muted playsinline preload="metadata" aria-label="Simulated robot hand twisting a light bulb and pulling the chain switch; the simulated lamp lights"></video>
+          <span class="vtag" style="left:12px;top:12px">Simulation</span><span class="vtag" style="right:12px;top:12px">2× speed</span></div>
       </div>
-      <figcaption class="run-cap">
-        <h3 id="runH">Two potato chips, thumb and ring finger</h3>
-        <p id="runP">π0.5 trained on the 70 feedback-on potato-chip demonstrations, with three cameras and the hand's recent joint angles and motor currents as inputs. Each chip goes in on the first pinch.</p>
-        <dl class="facts" id="runFacts"></dl>
-        <p class="small">All six runs are uncut and autonomous. Under each video: the summed motor current of the hand's thumb and the finger it pinches with.</p>
+      <figcaption class="run-cap stat">
+        <p class="what">Lamp lit, in simulation</p>
+        <p class="num">20<small> of 20</small></p>
+        <p>Each run has its own friction, thread resistance and starting angle of the bulb. The median run takes 18.5 twists.</p>
       </figcaption>
     </figure>
-    <div class="slots" hidden>
-      <div class="slot"><b>Photo</b><span>Glove worn on the hand</span></div>
-      <div class="slot"><b>Photo</b><span>Robot hand</span></div>
-      <div class="slot"><b>Photo</b><span>Glove and hand side by side</span></div>
-      <div class="slot wide"><b>Video</b><span>Pinch and twist with each finger, feedback on and off</span></div>
-      <div class="slot"><b>Video</b><span>Rolling a pen between thumb and finger</span></div>
-    </div>
   </div>
 </section>
 
-<section class="band mist" hidden>
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Next</p>
-      <h2 class="title">From a good feel to measured value.</h2>
-    </div>
-    <ul class="next">
-      <li><h3>Operator study</h3><p>The same tasks with feedback on and off, across operators, to measure what the feedback changes.</p></li>
-      <li><h3>Policies from force-feedback demonstrations</h3><p>Every demonstration carries joint angles and motor currents from both devices at 540 Hz.</p></li>
-    </ul>
-  </div>
-</section>
 </main>
 
-<footer><div class="wrap"><span>Motor Glove</span><span>3D: CAD export driven by logged joint angles</span></div></footer>
+<footer><div class="wrap"><span>FIGlove</span><span>3D: CAD export driven by logged joint angles</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script>
@@ -1227,16 +1207,94 @@ function bars(svg, rows, max, opts = {}) {
   svg.setAttribute("viewBox", `0 0 ${W} ${top + rows.length * rowH + 24}`);
   svg.innerHTML = s;
 }
-bars($("#dampPlot"), [
-  { label: "Current mode, M077", v: 0.45, text: "0.45", color: "var(--muted)" },
-  { label: "Voltage mode, M077", lo: 1.3, hi: 1.8, text: "1.3–1.8", color: "var(--glove)" },
-  { label: "Voltage mode, M288", v: 21, text: "21", color: "var(--glove)" },
-], 24, { ticks: [0, 6, 12, 18, 24], line: 5.6, lineLabel: "K·T = 5.6" });
-bars($("#gripPlot"), [
-  { label: "pressed in 0–1 mm", v: 112, text: "112 mA", color: "var(--hand)" },
-  { label: "2–3 mm", v: 279, text: "279 mA", color: "var(--hand)" },
-  { label: "4.5–7 mm", v: 651, text: "651 mA", color: "var(--hand)" },
-], 800, { ticks: [0, 200, 400, 600, 800] });
+bars($("#tipPlot"), [
+  { label: "Joint by joint", v: 0.05, text: "0.05 N", color: "var(--muted)" },
+  { label: "From the fingertip", v: 0.84, text: "0.84 N", color: "var(--glove)" },
+], 1, { ticks: [0, 0.25, 0.5, 0.75, 1] });
+
+/* ---------- videos ---------- */
+const ICON = { pause: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.6v12H2zM8.4 1H12v12H8.4z"/></svg>', play: '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>' };
+/* a film = one figure or a row of clips that start together, play while on screen and start again together when the last one ends */
+document.querySelectorAll("[data-film]").forEach((box) => {
+  const vs = [...box.querySelectorAll("video")], last = vs[vs.length - 1].parentElement, b = document.createElement("button");
+  let want = !reduced, visible = false;
+  b.type = "button"; b.className = "vbtn"; last.appendChild(b);
+  const sync = () => {
+    vs.forEach((v) => { if (want && visible) { if (!v.ended) v.play().catch(() => {}); } else v.pause(); });
+    b.innerHTML = want ? ICON.pause : ICON.play; b.setAttribute("aria-label", want ? "Pause" : "Play");
+  };
+  vs.forEach((v) => v.addEventListener("ended", () => { if (vs.every((q) => q.ended)) { vs.forEach((q) => { q.currentTime = 0; }); sync(); } }));
+  b.addEventListener("click", () => { want = !want; sync(); });
+  new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; sync(); }), { threshold: 0.25 }).observe(box);
+  sync();
+});
+
+/* ---------- one recorded pinch, drawn as it happens. Data: assets/pinch.json (tools/web_clips.py pinch) ---------- */
+fetch("assets/pinch.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((P) => {
+  const box = $("#pinchPlot"), btn = $("#pinchBtn"), say = $("#pinchSay"), SLOW = 4, T1 = 2.38, HOLD = 1.2;
+  const n = P.t.filter((t) => t <= T1).length, t = P.t.slice(0, n);
+  const sm = (a) => a.slice(0, n).map((_, i) => { const w = a.slice(Math.max(0, i - 1), Math.min(n, i + 2)); return w.reduce((p, q) => p + q, 0) / w.length; });
+  const S = { dg: sm(P.d_glove), dh: sm(P.d_hand), ih: sm(P.iB_max), ig: sm(P.iA_max) };
+  const tc = t[P.gate.findIndex((g) => g > 0.3)], lk = t.filter((_, i) => P.gw[i] > 0.5), t0 = lk[0], t1 = lk[lk.length - 1];
+  const wall = P.d_wall[P.gw.findIndex((g) => g > 0.5) + 2];
+  const PH = [
+    { a: 0, b: tc, name: "Moving freely", say: "Nothing is touched. The robot hand follows, and the glove feels light." },
+    { a: tc, b: t0, name: "Touching", fill: "var(--glove)", say: "The fingertips meet the object. The hand's current jumps, and the glove pushes your fingers back." },
+    { a: t0, b: t1, name: "Holding", fill: "var(--loop)", say: "Both fingertips are on the object. The glove holds the distance between yours, and the hand's current settles. Rolling and twisting stay free." },
+    { a: t1, b: T1, name: "Letting go", say: "You open your fingers past the wall, and the glove lets go." },
+  ];
+  let W = 0, x = null, want = !reduced, visible = false, raf = 0, q = reduced ? T1 : 0, last = 0, now = -1;
+  const A = { y0: 30, h: 130, lo: 30, hi: 110, ticks: [50, 100] }, B = { y0: 224, h: 110, lo: 0, hi: 500, ticks: [0, 200, 400] };
+  function draw() {
+    W = Math.max(300, Math.round(box.clientWidth));
+    const L = 46, narrow = W < 560;
+    x = (v) => L + (W - L - 4) * v / T1;
+    const y = (ax, v) => ax.y0 + ax.h * (1 - (Math.min(ax.hi, v) - ax.lo) / (ax.hi - ax.lo));
+    const path = (ax, a) => "M" + a.map((v, i) => `${x(t[i]).toFixed(1)},${y(ax, v).toFixed(1)}`).join("L");
+    let s = `<defs><clipPath id="pcl"><rect id="pclr" x="0" y="0" width="0" height="360"/></clipPath></defs>`;
+    PH.forEach((p, i) => {
+      if (p.fill) [A, B].forEach((ax) => { s += `<rect x="${x(p.a)}" y="${ax.y0 - 6}" width="${x(p.b) - x(p.a)}" height="${ax.h + 6}" fill="${p.fill}" opacity=".08"/>`; });
+      const mid = i === 3 ? W - 4 : i === 1 && narrow ? x(p.a) : (x(p.a) + x(p.b)) / 2;
+      if (!narrow || i === 0 || i === 2) s += `<text class="ph" data-ph="${i}" x="${mid}" y="14" text-anchor="${i === 3 ? "end" : "middle"}">${TZ(p.name)}</text>`;
+    });
+    [[A, "mm"], [B, "mA"]].forEach(([ax, u]) => ax.ticks.forEach((v, k) => {
+      s += `<line x1="${L}" x2="${W - 4}" y1="${y(ax, v)}" y2="${y(ax, v)}" stroke="var(--line)" stroke-width="1"/><text class="ax" x="${L - 7}" y="${y(ax, v) + 4}" text-anchor="end">${v}${k === ax.ticks.length - 1 ? " " + u : ""}</text>`;
+    }));
+    const line = (d, c, w, extra = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
+    const all = line(path(A, S.dg), "var(--glove)", 2.6) + line(path(A, S.dh), "var(--hand)", 2.6) + line(path(B, S.ig), "var(--cg)", 2.6) + line(path(B, S.ih), "var(--ch)", 2.6) +
+      line(`M${x(t0)},${y(A, wall)}L${x(t1)},${y(A, wall)}`, "var(--loop)", 2.4, 'stroke-dasharray="6 4"');
+    s += `<g opacity=".16">${all}</g><g clip-path="url(#pcl)">${all}</g>`;
+    s += `<path id="pHead" d="M0,${A.y0 - 6}V${A.y0 + A.h}M0,${B.y0 - 6}V${B.y0 + B.h}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    for (let v = 0; v <= 2; v += 0.5) s += `<text class="ax" x="${x(v)}" y="${B.y0 + B.h + 18}" text-anchor="middle">${v}${v === 2 ? " s" : ""}</text>`;
+    s += `<g id="pLeg"><text class="lg t" y="${B.y0 - 21}">${TZ("Motor current")}</text>${[["glove", "--cg"], ["robot hand", "--ch"]].map(([n, c]) => `<line y1="${B.y0 - 26}" y2="${B.y0 - 26}" stroke="var(${c})" stroke-width="3" stroke-linecap="round"/><text class="lg" y="${B.y0 - 21}">${TZ(n)}</text>`).join("")}</g>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} 358" height="358" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    const leg = box.querySelector("#pLeg"), gap = narrow ? 14 : 22;         // legend of the lower plot: laid out from the measured text widths (they differ between English and Chinese)
+    let lx = 0;
+    [...leg.children].forEach((e) => {
+      if (e.tagName === "line") { lx += gap; e.setAttribute("x1", lx); e.setAttribute("x2", lx + 18); lx += 26; }
+      else { e.setAttribute("x", lx); lx += e.getComputedTextLength(); }
+    });
+    now = -1; head();
+  }
+  function head() {
+    const X = x(Math.min(T1, q));
+    box.querySelector("#pclr").setAttribute("width", X);
+    box.querySelector("#pHead").setAttribute("transform", `translate(${X},0)`);
+    const k = PH.findIndex((p) => q < p.b), i = k < 0 ? 3 : k;
+    if (i !== now) { now = i; say.textContent = PH[i].say; box.querySelectorAll(".ph").forEach((e) => e.classList.toggle("now", +e.dataset.ph === i)); }
+  }
+  function tick(ms) {
+    q += Math.min(0.1, (ms - last) / 1000) / SLOW; last = ms;
+    if (q > T1 + HOLD / SLOW) q = 0;
+    head(); raf = want && visible ? requestAnimationFrame(tick) : 0;
+  }
+  const sync = () => { btn.textContent = want ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(want)); if (want && visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  btn.addEventListener("click", () => { want = !want; sync(); });
+  draw(); sync();
+  new ResizeObserver(() => { if (Math.max(300, Math.round(box.clientWidth)) !== W) draw(); }).observe(box);
+  window.addEventListener("mg:lang", draw);
+  new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; sync(); }), { threshold: 0.35 }).observe(box);
+}).catch(() => { $("#pinchFig").hidden = true; });
 
 /* ---------- joint names ---------- */
 const JOINT_LABEL = { thumb_cmc_abd_motor: "CMC abduction", thumb_cmc_flex_motor: "CMC flexion", thumb_mcp_flex_motor: "MCP flexion", thumb_ip_motor: "IP flexion",
@@ -1251,8 +1309,8 @@ const MODULE_TEXT = {
     facts: [["Servo to virtual axis", "35 mm"], ["Linkage", "double parallelogram, both sides"]] },
   thumb: { h: "A thumb base that swings like a ball joint", p: ["Two servos at the base turn the thumb about two axes 75° apart. Together they carry the thumb across the palm and toward each finger the way the saddle joint at the base of a human thumb does. MCP and IP add flexion, four joints in all.", "The IP joint is turned through a crank and rod, not by a servo on its axis."],
     facts: [["Joints", "4"], ["Angle between the two base axes", "75°"]] },
-  index_mcp: { h: "Two axes that cross at the knuckle", p: ["Flexion and abduction axes pass within 1.2 mm of each other, a compact universal joint at the index MCP. The ring finger is built the same way.", "Further out, the PIP is turned by a crank-and-rod four-bar so its servo rides on the finger without thickening the joint."],
-    facts: [["Distance between the two axes", "1.2 mm"], ["Angle between them", "90°"]] },
+  index_mcp: { h: "Two axes that cross at the knuckle", p: ["The flexion and abduction axes meet at right angles at the index knuckle, a compact universal joint. The flexion motor sits on the thumb side of the finger, where no neighbour is in the way.", "Further out, the PIP is turned by a crank-and-rod four-bar so its servo rides on the finger without thickening the joint."],
+    facts: [["Motor, beside the finger", "14.7 mm"], ["Angle between the two axes", "90°"]] },
 };
 
 /* ---------- joint map UI is built before the model loads, so the page reads complete at rest ---------- */
@@ -1659,107 +1717,141 @@ fetch("assets/demos.json").then((r) => { if (!r.ok) throw new Error(r.status); r
     .forEach(([k, m]) => { const e = $(k); if (e) e.textContent = m; });
 });
 
-/* two uncut policy runs in the media section: tabs, a closure timeline under the video, playhead synced to the video.
-   Data: assets/clips/run_a70{,_retry}.json + .mp4, written by tools/web_demos.py --run-clip. */
+/* one player per task: tabs (if it has more than one clip), the video, the hand current under it with a playhead synced to the video.
+   <div class="player" data-runs="key key">; its .run-extra child, if any, goes to the top of the caption.
+   Data: assets/clips/*.json, written by tools/web_demos.py --run-clip and tools/web_clips.py. r0 = the second of the run at which the video starts. */
 {
-  const v = $("#runVid"), line = $("#runLine"), btn = $("#runPlay"), clock = $("#runClock");
+  const PHONE = ["Side view", "Wrist camera"], HEADCAM = ["Head camera", "Wrist camera"];
+  const UNCUT = "Uncut. Under the video: the motor current of the hand's thumb and the finger it pinches with, added up.";
   const RUNS = {
-    clean: { json: "assets/clips/run_a70.json", h: "Three blueberries, no operator",
-      p: "π0.5 trained on the 70 feedback-on blueberry demonstrations, with the hand's recent joint angles and motor currents as an extra input, drives the arm and the hand from the two cameras alone. Here every pinch lands." },
-    squash: { json: "assets/clips/run_b70_squash.json", h: "Feedback-off policy: a squashed berry", peak: true, inBowl: "1 of 3, not finished",
-      p: "The policy trained on the 70 feedback-off demonstrations, on a run it did not finish. It puts one berry in the bowl. In the closure that starts at 83 s, a second berry is squashed. The line below the video is the hand current for the whole run." },
-    retry: { json: "assets/clips/run_a70_retry.json", h: "Missing, then trying again",
-      p: "The same policy on another run. At the second berry it closes on nothing twice, opens and re-aims, and gets it on the third try. For the last berry it twice carries an empty hand to the bowl, comes back, and keeps looking until it has it. Nothing here is scripted: every move comes from what the cameras and the hand report." },
-    wuji: { json: "assets/clips/run_chip_wuji.json", h: "Wuji Hand 2: two potato chips",
-      aria: "Head camera view of the robot arm and Wuji Hand 2 picking two potato chips into a bowl on their own, wrist camera inset, four times real speed",
-      p: "π0.5 trained on 70 feedback-on potato-chip demonstrations recorded with the glove on Wuji Hand 2, with three cameras and Wuji's recent joint angles and motor currents as inputs. Each chip goes in on the first pinch. Wuji's joints draw current even with the hand open, about 650 mA for the eight joints summed here, so its curve is on a different scale from our hand's." },
-    wujiBerry: { json: "assets/clips/run_blueberry_wuji.json", h: "Wuji Hand 2: three blueberries",
-      aria: "Head camera view of the robot arm and Wuji Hand 2 picking three blueberries into a bowl on their own, wrist camera inset, four times real speed",
-      p: "π0.5 trained on 70 feedback-on blueberry demonstrations recorded with the glove on Wuji Hand 2, with three cameras and Wuji's recent joint angles and motor currents as inputs. The first two berries go in on the first pinch. At the third it closes on nothing four times, re-aiming after each, and gets it on the fifth try. As with the chips, Wuji's joints draw current even with the hand open, about 600 mA for the eight joints summed here, so the curve is on a different scale from our hand's." },
-    chips: { json: "assets/clips/run_chip_a70.json", h: "Two potato chips, thumb and ring finger",
-      aria: "Head camera view of the robot arm and hand picking two potato chips into a bowl on their own, wrist camera inset, four times real speed",
-      p: "π0.5 trained on the 70 feedback-on potato-chip demonstrations, with three cameras and the hand's recent joint angles and motor currents as inputs. Each chip goes in on the first pinch." },
+    chips: { json: "assets/clips/phone_chip_a70.json", h: "Two potato chips, thumb and ring finger", tags: PHONE, view: "phone", small: UNCUT,
+      aria: "The robot arm and hand pick two potato chips into a bowl on their own, filmed from beside the table, wrist camera inset, four times real speed",
+      p: "The policy trained with feedback, on one run. Each chip goes in on the first pinch." },
+    clean: { json: "assets/clips/run_a70.json", tab: "A clean run", h: "Three blueberries, no operator", tags: HEADCAM, small: UNCUT,
+      aria: "Head camera view of the robot arm and hand picking blueberries into a bowl on their own, wrist camera inset, four times real speed",
+      p: "The policy trained with feedback, on a run in which every pinch lands." },
+    retry: { json: "assets/clips/run_a70_retry.json", tab: "A run with retries", h: "Missing, then trying again", tags: HEADCAM, small: UNCUT,
+      aria: "Head camera view of the robot arm and hand picking blueberries into a bowl, missing some and trying again, wrist camera inset, four times real speed",
+      p: "The same policy on another run. At the second berry it closes on nothing twice, opens and re-aims, and gets it on the third try. For the last berry it twice carries an empty hand to the bowl, comes back, and keeps looking until it has it." },
+    wuji: { json: "assets/clips/phone_chip_wuji.json", tab: "Potato chips", h: "Two potato chips on Wuji Hand 2", tags: PHONE, view: "phone", small: UNCUT,
+      aria: "The robot arm and Wuji Hand 2 pick two potato chips into a bowl on their own, filmed from beside the table, wrist camera inset, four times real speed",
+      p: "Each chip goes in on the first pinch. Wuji's joints draw about 650 mA even with the hand open, so its curve is on a different scale from our hand's." },
+    wujiBerry: { json: "assets/clips/phone_blueberry_wuji.json", tab: "Blueberries", h: "Three blueberries on Wuji Hand 2", tags: PHONE, view: "phone", small: UNCUT,
+      aria: "The robot arm and Wuji Hand 2 pick three blueberries into a bowl on their own, filmed from beside the table, wrist camera inset, four times real speed",
+      p: "The first two berries go in on the first pinch. At the third it closes on nothing four times, re-aims after each, and gets it on the fifth try." },
+    bulb: { json: "assets/clips/phone_bulb.json", h: "One run, uncut", tags: PHONE, view: "phone", legend: "bulb",
+      aria: "The robot hand twists a light bulb into its socket on its own, then pulls the chain switch and the lamp lights; filmed from beside the table, wrist camera inset, four times real speed",
+      p: "Each peak in the current is one twist. After the last one the hand moves down to the chain and pulls, and the lamp lights.",
+      small: "Under the video: the motor current of the hand's thumb and index finger, added up." },
+    bulbDemo: { json: "assets/clips/bulb_teleop3.json", h: "", tags: ["Head camera", "Wrist", "Side"], view: "wide", legend: "bulbDemo", p: "",
+      aria: "The teleoperated robot hand twists a light bulb into its socket, then pulls the chain switch and the lamp lights; head, wrist and side cameras, four times real speed",
+      facts: (j) => [["This demonstration", `${Math.round(j.dur)} s, shown at ${j.speed}×`], ["Twists", j.closures.length]] },
   };
-  const ARIA0 = "Head camera view of the robot arm and hand picking blueberries into a bowl on their own, wrist camera inset, four times real speed";
-  const R = {};
-  let cur = "chips", want = !reduced, visible = false, raf = 0, W = 0;
-  const J = () => R[cur];
-  const span = () => J().dur;
-  const tNow = () => Math.min(span(), v.currentTime * J().speed);
-  const kindText = (k) => J().thing === "chip" ? (k === "carry" ? "chip carried to the bowl" : "closed without picking it up")
-                                               : (k === "carry" ? "berry carried to the bowl" : "closed on nothing");
+  const LEG = {
+    pick: '<span><i style="background:var(--ink-2);height:2px"></i>hand current</span><span><i class="k-carry"></i>carried to the bowl</span><span><i class="k-miss"></i>closed, nothing carried</span>',
+    bulb: '<span><i style="background:var(--ink-2);height:2px"></i>hand current</span>',
+    bulbDemo: '<span><i style="background:var(--ink-2);height:2px"></i>hand current</span><span><i class="k-carry"></i>one twist, glove holding</span>',
+  };
+  const POS = { phone: ["left:12px;top:12px", "left:1.5%;bottom:calc(30.2% + 6px)"], wide: ["left:12px;top:12px", "left:calc(66.8% + 8px);top:10px", "left:calc(66.8% + 8px);top:calc(50% + 8px)"], head: ["left:12px;top:12px", "left:1.9%;bottom:calc(35.8% + 6px)"] };
+  document.querySelectorAll(".player").forEach((root) => player_(root, root.dataset.runs.split(" ")));
 
-  function facts() {
-    const j = J(), parts = [];
-    if (j.n_miss + j.n_empty) parts.push(`${j.n_miss + j.n_empty} ${j.thing === "chip" ? "without a chip" : "on nothing"}`);
-    $("#runH").textContent = RUNS[cur].h;
-    $("#runP").textContent = RUNS[cur].p;
-    const o = RUNS[cur];
-    $("#runFacts").innerHTML =
-      (j.hand === "wuji" ? `<div><dt>Hand</dt><dd>Wuji Hand 2</dd></div>` : "") +
-      `<div><dt>Run</dt><dd>${Math.round(j.dur)} s, shown at ${j.speed}×</dd></div>` +
-      `<div><dt>In the bowl</dt><dd>${o.inBowl || j.in_bowl + " of " + (j.items || 3)}</dd></div>` +
-      `<div><dt>Closures</dt><dd>${j.closures.length}${parts.length ? ": " + j.n_carry + " carried, " + parts.join(", ") : ", all carried"}</dd></div>` +
-      (o.peak ? `<div><dt>Peak hand current</dt><dd>${Math.round(j.peak.sum_mA)} mA at ${Math.round(j.peak.sum_t)} s</dd></div>`
-              : `<div><dt>${j.hand === "wuji" ? "Grip current (Wuji)" : "Hand grip current"}</dt><dd>${Math.round(j.grip)} mA</dd></div>`);
-    $("#runSpeed").textContent = `${j.speed}× speed`;
-  }
-  function draw() {
-    W = Math.round(line.clientWidth);
-    if (!W || !J()) return;
-    const j = J(), HH = 64, x = (t) => 2 + (W - 4) * t / j.dur;
-    const ymax = Math.max(200, Math.ceil(Math.max(...j.cur) / 50) * 50), y = (v) => HH - 3 - (HH - 16) * v / ymax;
-    let s = `<defs><pattern id="hatchE" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--off)" opacity=".55"/></pattern></defs>`;
-    s += `<line x1="2" x2="${W - 2}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="1"/>`;
-    j.closures.forEach((c) => {
-      const a = x(c.t0), w = Math.max(3, x(c.t1) - a), tip = `${Math.round(c.t0)} s: ${kindText(c.kind)} · mean ${Math.round(c.mean)} mA`;
-      if (c.kind === "carry") s += `<rect x="${a}" y="10" width="${w}" height="${HH - 12}" rx="2" fill="var(--hand)" opacity=".3"><title>${tip}</title></rect>`;
-      else s += `<rect x="${a + 0.75}" y="10.75" width="${w - 1.5}" height="${HH - 13.5}" rx="2" fill="none" stroke="var(--off)" stroke-width="1.5"><title>${tip}</title></rect>`;
+  function player_(root, keys) {
+    const extra = root.querySelector(".run-extra"), el = document.createElement("div");
+    el.innerHTML =
+      (keys.length > 1 ? `<div class="tabs run-tabs" role="tablist" aria-label="Policy runs">${keys.map((k) => `<button class="tab" role="tab" data-run="${k}" aria-selected="false">${RUNS[k].tab}</button>`).join("")}</div>` : "") +
+      `<figure class="run"><div class="run-main"><div class="demo-vid"><video muted playsinline loop preload="metadata"></video><span class="vtag speed r-speed" style="right:12px;top:12px"></span></div>` +
+      `<div class="transport"><button class="btn r-btn" aria-pressed="true">Pause</button><div class="runline" role="slider" tabindex="0" aria-label="Position in the run" aria-valuemin="0" aria-valuenow="0"></div><output class="r-clock">0 s</output></div>` +
+      `<div class="legend run-legend" aria-hidden="true"></div></div>` +
+      `<figcaption class="run-cap"><h3></h3><p class="r-p"></p><dl class="facts"></dl><p class="small"></p></figcaption></figure>`;
+    root.replaceChildren(...el.children);
+    const at = (q) => root.querySelector(q), cap = at(".run-cap");
+    if (extra) cap.prepend(extra);
+    const v = at("video"), vid = at(".demo-vid"), line = at(".runline"), btn = at(".r-btn"), clock = at(".r-clock");
+    const R = {};
+    let cur = keys[0], want = !reduced, visible = false, raf = 0, W = 0;
+    const J = () => R[cur];
+    const r0 = () => J().r0 || 0;
+    const tNow = () => Math.min(J().dur, r0() + v.currentTime * J().speed);
+    const go = (t) => { v.currentTime = Math.max(0, Math.min(J().dur, t) - r0()) / J().speed; head(); };
+    const kindText = (k) => J().thing === "bulb" ? "one twist" : J().thing === "chip" ? (k === "carry" ? "chip carried to the bowl" : "closed without picking it up")
+                                                 : (k === "carry" ? "berry carried to the bowl" : "closed on nothing");
+    function facts() {
+      const j = J(), o = RUNS[cur], parts = [];
+      let f;
+      if (o.facts) f = o.facts(j);
+      else if (j.thing === "bulb") f = [["Run", `${Math.round(j.dur)} s, shown at ${j.speed}×`]];
+      else {
+        if (j.n_miss + j.n_empty) parts.push(`${j.n_miss + j.n_empty} ${j.thing === "chip" ? "without a chip" : "on nothing"}`);
+        f = [["Run", `${Math.round(j.dur)} s, shown at ${j.speed}×`], ["In the bowl", `${j.in_bowl} of ${j.items || 3}`],
+             ["Closures", `${j.closures.length}${parts.length ? ": " + j.n_carry + " carried, " + parts.join(", ") : ", all carried"}`],
+             [j.hand === "wuji" ? "Grip current (Wuji)" : "Hand grip current", `${Math.round(j.grip)} mA`]];
+      }
+      [["h3", o.h], [".r-p", o.p], [".small", o.small || ""]].forEach(([q, tx]) => { const e = q === "h3" ? cap.querySelector(":scope > h3") : at(q); e.textContent = tx; e.hidden = !tx; });
+      at(".facts").innerHTML = f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+      at(".r-speed").textContent = `${j.speed}× speed`;
+      at(".r-speed").style.cssText = (o.view === "wide" ? "left:12px;bottom:12px" : "right:12px;top:12px");
+      at(".run-legend").innerHTML = LEG[o.legend || "pick"];
+      const view = o.view || "head";
+      vid.className = "demo-vid" + (view === "head" ? "" : " " + view);
+      vid.querySelectorAll(".r-tag").forEach((e) => e.remove());
+      o.tags.forEach((tx, i) => { const e = document.createElement("span"); e.className = "vtag r-tag"; e.style.cssText = POS[view][i]; e.textContent = tx; vid.appendChild(e); });
+    }
+    function draw() {
+      W = Math.round(line.clientWidth);
+      if (!W || !J()) return;
+      const j = J(), HH = 64, x = (t) => 2 + (W - 4) * t / j.dur;
+      const ymax = Math.max(200, Math.ceil(Math.max(...j.cur) / 50) * 50), y = (q) => HH - 3 - (HH - 16) * q / ymax;
+      let s = `<line x1="2" x2="${W - 2}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="1"/>`;
+      j.closures.forEach((c) => {
+        const a = x(c.t0), w = Math.max(3, x(c.t1) - a), tip = `${Math.round(c.t0)} s: ${kindText(c.kind)} · mean ${Math.round(c.mean)} mA`;
+        if (c.kind === "carry") s += `<rect x="${a}" y="10" width="${w}" height="${HH - 12}" rx="2" fill="var(--hand)" opacity=".3"><title>${tip}</title></rect>`;
+        else s += `<rect x="${a + 0.75}" y="10.75" width="${w - 1.5}" height="${HH - 13.5}" rx="2" fill="none" stroke="var(--off)" stroke-width="1.5"><title>${tip}</title></rect>`;
+      });
+      s += `<path d="M${j.cur.map((q, i) => `${x(i * j.cur_dt).toFixed(1)},${y(q).toFixed(1)}`).join("L")}" fill="none" stroke="var(--ink-2)" stroke-width="1.2" stroke-linejoin="round"/>`;
+      s += `<text class="ax" x="4" y="${y(ymax) + 9}">${ymax} mA</text>`;
+      s += `<line class="runHead" x1="2" x2="2" y1="0" y2="${HH}" stroke="var(--glove)" stroke-width="2" stroke-linecap="round"/>`;
+      line.innerHTML = `<svg width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+      line.setAttribute("aria-valuemax", Math.round(j.dur));
+      head();
+    }
+    function head() {
+      const h = line.querySelector(".runHead");
+      if (!h || !J()) return;
+      const t = tNow(), X = 2 + (W - 4) * t / J().dur;
+      h.setAttribute("x1", X); h.setAttribute("x2", X);
+      clock.textContent = `${Math.round(t)} s`;
+      line.setAttribute("aria-valuenow", Math.round(t));
+    }
+    const loop = () => { head(); raf = v.paused ? 0 : requestAnimationFrame(loop); };
+    const sync = () => {
+      if (want && visible) v.play().catch(() => {}); else v.pause();
+      btn.textContent = want ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(want));
+    };
+    v.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(loop); });
+    v.addEventListener("seeked", head);
+    btn.addEventListener("click", () => { want = !want; sync(); });
+    const seek = (ev) => { const r = line.getBoundingClientRect(); go(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * J().dur); };
+    let drag = false;
+    line.addEventListener("pointerdown", (ev) => { drag = true; line.setPointerCapture(ev.pointerId); seek(ev); });
+    line.addEventListener("pointermove", (ev) => { if (drag) seek(ev); });
+    line.addEventListener("pointerup", () => { drag = false; });
+    line.addEventListener("keydown", (ev) => {
+      const d = ev.key === "ArrowRight" ? 5 : ev.key === "ArrowLeft" ? -5 : 0;
+      if (d) { ev.preventDefault(); go(tNow() + d); }
     });
-    s += `<path d="M${j.cur.map((v, i) => `${x(i * j.cur_dt).toFixed(1)},${y(v).toFixed(1)}`).join("L")}" fill="none" stroke="var(--ink-2)" stroke-width="1.2" stroke-linejoin="round"/>`;
-    s += `<text class="ax" x="4" y="${y(ymax) + 9}">${ymax} mA</text>`;
-    s += `<line id="runHead" x1="2" x2="2" y1="0" y2="${HH}" stroke="var(--glove)" stroke-width="2" stroke-linecap="round"/>`;
-    line.innerHTML = `<svg width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-    line.setAttribute("aria-valuemax", Math.round(j.dur));
-    head();
+    function show(k) {
+      cur = k;
+      root.querySelectorAll(".run-tabs .tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.run === k)));
+      if (v.getAttribute("src") !== J().video) { v.src = J().video; v.load(); }
+      v.setAttribute("aria-label", RUNS[k].aria);
+      facts(); draw(); sync();
+    }
+    root.querySelectorAll(".run-tabs .tab").forEach((b) => b.addEventListener("click", () => { if (R[b.dataset.run]) show(b.dataset.run); }));
+    Promise.all(keys.map((k) => fetch(RUNS[k].json).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { R[k] = j; })))
+      .then(() => { show(cur); new ResizeObserver(() => { if (Math.round(line.clientWidth) !== W) draw(); }).observe(line); })
+      .catch(() => { at(".facts").innerHTML = ""; });
+    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (J()) sync(); }), { threshold: 0.4 }).observe(v);
   }
-  function head() {
-    const h = line.querySelector("#runHead");
-    if (!h || !J()) return;
-    const t = tNow(), X = 2 + (W - 4) * t / span();
-    h.setAttribute("x1", X); h.setAttribute("x2", X);
-    clock.textContent = `${Math.round(t)} s`;
-    line.setAttribute("aria-valuenow", Math.round(t));
-  }
-  const loop = () => { head(); raf = v.paused ? 0 : requestAnimationFrame(loop); };
-  const sync = () => {
-    if (want && visible) v.play().catch(() => {}); else v.pause();
-    btn.textContent = want ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(want));
-  };
-  v.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(loop); });
-  v.addEventListener("seeked", head);
-  btn.addEventListener("click", () => { want = !want; sync(); });
-  const seek = (ev) => { const r = line.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * span() / J().speed; head(); };
-  let drag = false;
-  line.addEventListener("pointerdown", (ev) => { drag = true; line.setPointerCapture(ev.pointerId); seek(ev); });
-  line.addEventListener("pointermove", (ev) => { if (drag) seek(ev); });
-  line.addEventListener("pointerup", () => { drag = false; });
-  line.addEventListener("keydown", (ev) => {
-    const d = ev.key === "ArrowRight" ? 5 : ev.key === "ArrowLeft" ? -5 : 0;
-    if (d) { ev.preventDefault(); v.currentTime = Math.max(0, (tNow() + d) / J().speed); head(); }
-  });
-  function show(k) {
-    cur = k;
-    document.querySelectorAll(".run-tabs .tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.run === k)));
-    if (v.getAttribute("src") !== J().video) { v.src = J().video; v.load(); }
-    v.setAttribute("aria-label", RUNS[k].aria || ARIA0);
-    facts(); draw(); sync();
-  }
-  document.querySelectorAll(".run-tabs .tab").forEach((b) => b.addEventListener("click", () => { if (R[b.dataset.run]) show(b.dataset.run); }));
-  Promise.all(Object.entries(RUNS).map(([k, o]) => fetch(o.json).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { R[k] = j; })))
-    .then(() => { show("chips"); new ResizeObserver(() => { if (Math.round(line.clientWidth) !== W) draw(); }).observe(line); })
-    .catch(() => { $("#runFacts").innerHTML = ""; });
-  new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (J()) sync(); }), { threshold: 0.4 }).observe(v);
 }
 
 /* ---------- averaged pinch, two lanes on one time axis. o.G = {A: {glove, hand}, B: …}; blueberries and chips each make one ---------- */
